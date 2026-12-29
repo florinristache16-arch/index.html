@@ -217,7 +217,7 @@ footer{background:var(--hondo);color:#fff}
     <div class="campo"><label for="fq">Buscar</label><input id="fq" type="search" autocomplete="off" spellcheck="false"></div>
     <div class="campo"><label for="fc">Tipo</label><select id="fc"></select></div>
     <div class="campo"><label for="fm">Marca</label><select id="fm"></select></div>
-    <div class="campo"><label for="fo">Orden</label><select id="fo"><option value="">Añadidos hace poco</option><option value="pa">Precio: de menos a más</option><option value="pd">Precio: de más a menos</option><option value="an">Año: más nuevos</option></select></div>
+    <div class="campo"><label for="fo">Orden</label><select id="fo"><option value="">Año: más nuevos</option><option value="pa">Precio: de menos a más</option><option value="pd">Precio: de más a menos</option></select></div>
   </div>
   <div class="barra"><p id="ftot" role="status"></p><button class="lk" id="flimp" type="button" hidden>Quitar filtros</button></div>
   <div class="rej" id="rej"></div>
@@ -398,7 +398,7 @@ rotulo(); pintar();
 
 /* --- Catálogo --- */
 const {cats, marcas, fuel} = CATALOGO, llano = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-const P = CATALOGO.p.map(([ref,n,pre,c,m,f,y,bp,im,d]) => ({ref,n,pre,c,m,f,y,bp,im,d, tn:llano(`${n} ${ref} ${m.map(i => marcas[i]).join(" ")} ${cats[c]}`), t:llano(d)}));
+const P = CATALOGO.p.map(([ref,n,pre,c,m,f,y,bp,im,ft,d]) => ({ref,n,pre,c,m,f,y,bp,im,ft,d, tn:llano(`${n} ${ref} ${m.map(i => marcas[i]).join(" ")} ${cats[c]}`), t:llano(ft.map(x => x[1]).join(" ")+" "+d)}));
 const eur = c => (c/100).toLocaleString("es-ES",{style:"currency",currency:"EUR",useGrouping:"always"});
 const foto = (p, ancho) => p.im ? el("img",{src:`fotos/${p.im}.webp`,width:720,height:540,loading:ancho?"eager":"lazy",decoding:"async",alt:p.n}) : el("div",{className:"sinf",textContent:"Pide la foto por WhatsApp"});
 const cuantos = (arr, f) => arr.map((nombre,i) => [i,nombre,P.filter(p => f(p,i)).length]);
@@ -408,8 +408,9 @@ let res = [], vistos = 0; const PAG = 24;
 function filtrar(){
   const w = llano($("fq").value).split(/\s+/).filter(Boolean), c = $("fc").value, m = $("fm").value, o = $("fo").value;
   res = P.filter(p => (c==="" || p.c===+c) && (m==="" || p.m.includes(+m)) && w.every(x => p.tn.includes(x) || p.t.includes(x)));
+  if (!o) res.sort((a,b) => b.y-a.y);
   if (w.length && !o) { const k = p => w.filter(x => p.tn.includes(x)).length; res.sort((a,b) => k(b)-k(a)); }
-  if (o) res.sort({pa:(a,b) => a.pre-b.pre, pd:(a,b) => b.pre-a.pre, an:(a,b) => b.y-a.y}[o]);
+  if (o) res.sort({pa:(a,b) => a.pre-b.pre, pd:(a,b) => b.pre-a.pre}[o]);
   $("ftot").textContent = `${res.length.toLocaleString("es-ES",{useGrouping:"always"})} ${res.length===1?"resultado":"resultados"}`;
   $("flimp").hidden = !(w.length || c || m); $("nada").hidden = res.length > 0;
   vistos = 0; $("rej").replaceChildren(); masArt();
@@ -428,8 +429,8 @@ function abrir(p){
   const msg = `Hola, me interesa este producto:\n${p.n}\nReferencia: ${p.ref}\nPrecio: ${eur(p.pre)}\n\n¿Está disponible? Mi coche es: `;
   const fila = (a,b) => b ? [el("dt",{textContent:a}),el("dd",{textContent:b})] : [];
   $("dF").replaceChildren(foto(p,1), el("div",{}, el("h2",{id:"dT",textContent:p.n}), el("p",{className:"pre"},eur(p.pre)+" ",el("small",{textContent:"IVA incluido"})),
-    el("dl",{},...fila("Referencia",p.ref),...fila("Tipo",cats[p.c]),...fila("Marca",p.m.map(i => marcas[i]).join(", ")),...fila("Combustible",fuel[p.f]),...fila("Año",p.y||"")),
-    el("p",{textContent:p.d}),
+    el("dl",{},...fila("Referencia",p.ref),...fila("Tipo",cats[p.c]),...fila("Marca",p.m.map(i => marcas[i]).join(", ")),...fila("Combustible",fuel[p.f]),...fila("Año",p.y||""),...p.ft.flatMap(([a,b]) => fila(a,b))),
+    p.d ? el("p",{textContent:p.d}) : "",
     el("p",{className:"nota",textContent:`${p.bp ? "Pieza bajo pedido. " : ""}Antes del pedido te enviamos fotos de la unidad y confirmamos su estado y la compatibilidad con tu bastidor.`}),
     el("a",{className:"btn",href:`${wa}?text=${encodeURIComponent(msg)}`,target:"_blank",rel:"noopener",textContent:"Pedir por WhatsApp"})));
   $("dlg").showModal(); $("dlg").scrollTop = 0; history.replaceState(null,"",`#ref=${encodeURIComponent(p.ref)}`);

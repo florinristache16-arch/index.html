@@ -1,4 +1,4 @@
-# Trasiego: web de envíos
+# Recambios Costa Rica: web de envíos
 
 Página completa en un solo archivo: `index.html`. Ábrela en el navegador o súbela a cualquier alojamiento.
 

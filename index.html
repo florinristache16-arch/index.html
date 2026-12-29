@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trasiego | Envío de paquetes puerta a puerta</title>
+<title>Recambios Costa Rica | Envío de paquetes puerta a puerta</title>
 <meta name="description" content="Calcula el precio de tu envío con dos códigos postales y pide la recogida por WhatsApp o correo.">
 <meta name="theme-color" content="#0d4a3a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230d4a3a'/%3E%3Cpath d='M7 8h3v16H7zM12 8h1.5v16H12zM16 8h4v16h-4zM22 8h1.5v16H22z' fill='%23fff'/%3E%3C/svg%3E">
@@ -11,14 +11,14 @@
 <script>
 /* =====================================================================
    DATOS DE TU NEGOCIO: esto es lo único que necesitas editar.
-   Lo que dejes vacío ("") aparece en la web como pendiente.
+   Lo que dejes vacío ("") no se muestra; la franja superior avisa de lo que falta.
    ===================================================================== */
 const CONFIG = {
-  nombre:    "Trasiego",   // nombre provisional
-  whatsapp:  "",           // solo cifras, con prefijo de país: "34600111222"
-  telefono:  "",           // como quieras que se lea: "600 111 222"
+  nombre:    "Recambios Costa Rica",
+  whatsapp:  "34641217600",           // solo cifras, con prefijo de país: "34600111222"
+  telefono:  "641 217 600",           // como quieras que se lea: "600 111 222"
   email:     "",
-  direccion: "",
+  direccion: "Frente a Mataller, nave 11, Gerindote (Toledo)",
   horario:   "",
 
   pesoMaximo: 30,          // kg por bulto; por encima se pide presupuesto
@@ -58,9 +58,9 @@ const CONFIG = {
 
   // ENVÍOS DE DEMOSTRACIÓN del buscador. estado = posición en la lista de pasos (0 a 4).
   enviosDemo: {
-    "TR-1001": { ruta: "Madrid → Barcelona", estado: 3 },
-    "TR-1002": { ruta: "Sevilla → Valencia", estado: 1 },
-    "TR-1003": { ruta: "Bilbao → Palma",     estado: 4 }
+    "RC-1001": { ruta: "Madrid → Barcelona", estado: 3 },
+    "RC-1002": { ruta: "Sevilla → Valencia", estado: 1 },
+    "RC-1003": { ruta: "Bilbao → Palma",     estado: 4 }
   }
 };
 </script>
@@ -212,7 +212,6 @@ footer{background:var(--verde-hondo);color:#fff;padding-block:clamp(44px,6vw,72p
 footer h2{max-width:16ch}
 .cont{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px 32px;margin-top:32px}
 .cont dt{color:#a9c6bb;font-size:.95rem}.cont dd{font-weight:600;font-size:1.1rem;overflow-wrap:anywhere}
-.cont .falta{font-weight:400;color:var(--lima)}
 .fin{margin-top:44px;padding-top:20px;border-top:1px solid #2c5a4c;color:#a9c6bb;font-size:.95rem}
 
 @media(max-width:860px){
@@ -227,7 +226,7 @@ footer h2{max-width:16ch}
 @media(max-width:520px){
   .form .dos,.medidas{grid-template-columns:minmax(0,1fr)}
   .acc .btn{width:100%}
-  .cab{gap:12px}.cab nav{gap:14px}.marca{font-size:1.15rem}.datos div{padding-inline:10px}
+  .cab{gap:12px}.cab nav{gap:14px}.marca{font-size:1.05rem;line-height:1.1}.datos div{padding-inline:10px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pega.golpe{animation:none}}
 </style>
@@ -255,7 +254,7 @@ footer h2{max-width:16ch}
       <form class="calc" id="calc" novalidate>
         <div class="dos">
           <div class="campo"><label for="cpO">Código postal de origen</label>
-            <input id="cpO" inputmode="numeric" maxlength="5" autocomplete="off" value="28001" aria-describedby="pO"><span class="pista" id="pO"></span></div>
+            <input id="cpO" inputmode="numeric" maxlength="5" autocomplete="off" value="45518" aria-describedby="pO"><span class="pista" id="pO"></span></div>
           <div class="campo"><label for="cpD">Código postal de destino</label>
             <input id="cpD" inputmode="numeric" maxlength="5" autocomplete="off" value="08001" aria-describedby="pD"><span class="pista" id="pD"></span></div>
         </div>
@@ -323,7 +322,7 @@ footer h2{max-width:16ch}
     </fieldset>
     <div class="acc">
       <button class="btn" type="submit" value="wa">Enviar por WhatsApp</button>
-      <button class="btn sec" type="submit" value="mail">Enviar por correo</button>
+      <button class="btn sec" type="submit" value="mail" id="btnMail">Enviar por correo</button>
     </div>
     <p class="err" id="fErr" role="alert" hidden></p>
     <div class="hecho" id="hecho" role="status" hidden></div>
@@ -335,7 +334,7 @@ footer h2{max-width:16ch}
   <h2>¿Por dónde va?</h2>
   <p class="sub">Función de demostración: todavía no consulta envíos reales.</p>
   <form class="busca" id="busca">
-    <div class="campo"><label for="num">Número de envío</label><input id="num" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TR-1001"></div>
+    <div class="campo"><label for="num">Número de envío</label><input id="num" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="RC-1001"></div>
     <button class="btn">Buscar</button>
   </form>
   <div class="demo" id="demo"><span>Prueba con</span></div>
@@ -504,7 +503,8 @@ const enlace = (href, t) => el("a",{href,textContent:t});
  ["Teléfono", CONFIG.telefono && enlace(`tel:${CONFIG.telefono.replace(/[^\d+]/g,"")}`,CONFIG.telefono)],
  ["Correo", CONFIG.email && enlace(`mailto:${CONFIG.email}`,CONFIG.email)],
  ["Dirección", CONFIG.direccion],["Horario", CONFIG.horario]]
- .forEach(([k,v]) => $("contactoDl").append(el("div",{},el("dt",{textContent:k}),el("dd",{className:v?"":"falta"}, v || "Por completar"))));
+ .filter(([,v]) => v).forEach(([k,v]) => $("contactoDl").append(el("div",{},el("dt",{textContent:k}),el("dd",{},v))));
+$("btnMail").hidden = !CONFIG.email;
 
 /* --- Recogida --- */
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;

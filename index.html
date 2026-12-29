@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recambios Costa Rica | Recambios de coche en Gerindote (Toledo)</title>
-<meta name="description" content="Toca la pieza que necesitas, dinos qué coche tienes y pide precio por WhatsApp. Recambios Costa Rica, Gerindote (Toledo).">
+<title>Recambios Costa Rica | Motores y recambios en Gerindote (Toledo)</title>
+<meta name="description" content="Motores, cajas de cambios y recambios de segunda mano con precio. Busca por código, marca o modelo y pide por WhatsApp. Gerindote (Toledo).">
 <meta name="theme-color" content="#0a5c38">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%230a5c38%22/%3E%3Cg%20transform%3D%22translate%284.5%202.2%29%20scale%28.86%29%22%3E%3Cpath%20fill%3D%22%23ffcf3f%22%20d%3D%22M14.5%2037L14.53%2035.9L8.64%2034.47L9.85%2029.14L15.79%2030.41L16.74%2028.43L12.05%2024.59L15.46%2020.31L20.25%2024.03L21.97%2022.66L19.41%2017.16L24.34%2014.78L27.04%2020.22L29.18%2019.73L29.26%2013.66L34.74%2013.66L34.82%2019.73L36.96%2020.22L39.66%2014.78L44.59%2017.16L42.03%2022.66L43.75%2024.03L48.54%2020.31L51.95%2024.59L47.26%2028.43L48.21%2030.41L54.15%2029.14L55.36%2034.47L49.47%2035.9L49.5%2037H39.5A7.5%207.5%200%200%200%2024.5%2037Z%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M6%2046.5c4.33%200%204.33-4%208.670-4s4.33%204%208.670%204%204.33-4%208.670-4%204.33%204%208.670%204%204.33-4%208.670-4%204.33%204%208.670%204%22/%3E%3Cpath%20d%3D%22M6%2056c4.33%200%204.33-4%208.670-4s4.33%204%208.670%204%204.33-4%208.670-4%204.33%204%208.670%204%204.33-4%208.670-4%204.33%204%208.670%204%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 
@@ -58,8 +58,10 @@ h3{font-size:1.15rem;font-weight:700;line-height:1.3}
 .cab nav a{text-decoration:none;padding-block:10px;white-space:nowrap}
 .cab nav a:hover{text-decoration:underline}
 .port{padding-block:clamp(14px,2vw,26px) clamp(34px,5vw,60px)}
-.tit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 44px;align-items:end}
-.tit p{max-width:38ch;font-size:1.15rem;line-height:1.42;color:var(--cielo);padding-bottom:.35em}
+.tit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 56px;align-items:end}
+.guia{margin-top:24px;font-size:1.12rem;color:var(--cielo)}
+.busca{padding-bottom:.4em}.busca label{display:block;font-weight:600;margin-bottom:8px}
+.busca div{display:flex;gap:10px}.busca input{flex:1;min-width:0;min-height:54px;padding:10px 15px;border:0;border-radius:var(--r);background:#fff;color:var(--tinta);font-size:1.1rem}
 .coche{position:relative;margin-top:10px}
 .coche svg{display:block;width:100%;height:auto;max-height:430px}
 .p{fill:#e0f2e7;cursor:pointer;transition:fill .12s}
@@ -104,6 +106,31 @@ h3{font-size:1.15rem;font-weight:700;line-height:1.3}
 .pz button{border:0;background:none;min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:.2em;color:var(--gris)}
 .pz button:hover{color:var(--rojo-h)}
 .vacia{padding-block:16px;border-bottom:1px solid var(--linea);color:var(--gris)}
+/* Catálogo */
+.filtros{display:grid;grid-template-columns:2fr 1.3fr 1.3fr 1.3fr;gap:14px;margin-top:26px}
+.filtros select,.filtros input{width:100%;min-height:50px;padding:10px 13px;background:#fff;border:1.5px solid #6d8378;border-radius:var(--r)}
+.barra{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;margin-top:22px;padding-bottom:12px;border-bottom:2px solid var(--tinta)}
+.lk{border:0;background:none;padding:8px 0;font-weight:600;color:var(--verde);text-decoration:underline;text-underline-offset:.2em}
+.rej{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:30px 22px;margin-top:26px}
+.art{position:relative;display:flex;flex-direction:column;min-width:0}
+.art img,.sinf{width:100%;height:auto;aspect-ratio:4/3;display:block;background:#fff;border:1px solid var(--linea);border-radius:var(--r)}
+.sinf{display:grid;place-items:center;color:var(--gris);padding:20px;text-align:center}
+.art h3{margin-top:12px;font-size:1.06rem}.art h3 button{all:unset;cursor:pointer}.art h3 button::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.art h3 button:hover{text-decoration:underline;text-underline-offset:.2em}
+.art h3 button:focus-visible::after{outline:3px solid var(--verde);outline-offset:3px}
+.art p{color:var(--gris);font-size:.97rem;margin-top:3px}
+.art .pre,.ficha .pre{color:var(--tinta);font-weight:750;font-size:1.32rem;margin-top:7px;font-variant-numeric:tabular-nums}
+.pre small{font-weight:400;font-size:.93rem;color:var(--gris)}
+.masb{margin-top:34px;text-align:center}
+.nada{padding:30px 0;max-width:54ch}
+dialog{border:0;border-radius:10px;padding:0;width:min(1000px,calc(100vw - 28px));max-height:calc(100dvh - 28px);color:var(--tinta);overflow:auto}
+dialog::backdrop{background:rgba(6,30,18,.72)}
+.ficha{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.ficha>img,.ficha>.sinf{width:100%;height:auto;align-self:start;border:0}
+.ficha>div:last-child{padding:26px 28px 28px;display:grid;gap:14px;align-content:start}
+.ficha h2{font-size:1.9rem;line-height:1.02;padding-right:44px}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:5px 18px}.ficha dt{color:var(--gris)}.ficha dd{font-weight:600}
+.cerrar{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cielo);font-size:1.5rem;line-height:1;z-index:2}
 /* Matrícula */
 .mat{display:flex;border:2px solid var(--tinta);border-radius:7px;overflow:hidden;background:#fff}
 .mat:focus-within{outline:3px solid var(--verde);outline-offset:2px}
@@ -128,6 +155,7 @@ footer{background:var(--hondo);color:#fff}
 .datos dt{color:#a5d3b9}.datos dd{font-size:1.3rem;font-weight:620;line-height:1.35;overflow-wrap:anywhere}
 .fin{border-top:1px solid #1f6243;padding-block:20px 26px;color:#a5d3b9}
 
+@media(max-width:760px){.ficha{grid-template-columns:minmax(0,1fr)}.ficha>div:last-child{padding:18px 18px 24px}}
 @media(max-width:900px){.tit,.dos{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
   .cab nav{gap:16px}.cab nav a.x{display:none}
@@ -135,6 +163,9 @@ footer{background:var(--hondo);color:#fff}
   .coche{margin-inline:-14px}
   .fila,.tres{grid-template-columns:minmax(0,1fr)}
   .pistas>div{grid-template-columns:minmax(0,1fr)}
+  .filtros{grid-template-columns:repeat(2,minmax(0,1fr))}.filtros .campo:first-child,.filtros .campo:last-child{grid-column:1/-1}
+  .rej{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.art h3{font-size:1rem}
+  .busca .btn{padding-inline:18px}
   .pz{flex-wrap:wrap}.pz b{flex-basis:55%}
   .acc .btn,.cesta .btn{width:100%}
 }
@@ -154,10 +185,11 @@ footer{background:var(--hondo);color:#fff}
       <svg viewBox="2 10 60 52" aria-hidden="true"><path fill="#ffcf3f" d="M14.5 37L14.53 35.9L8.64 34.47L9.85 29.14L15.79 30.41L16.74 28.43L12.05 24.59L15.46 20.31L20.25 24.03L21.97 22.66L19.41 17.16L24.34 14.78L27.04 20.22L29.18 19.73L29.26 13.66L34.74 13.66L34.82 19.73L36.96 20.22L39.66 14.78L44.59 17.16L42.03 22.66L43.75 24.03L48.54 20.31L51.95 24.59L47.26 28.43L48.21 30.41L54.15 29.14L55.36 34.47L49.47 35.9L49.5 37H39.5A7.5 7.5 0 0 0 24.5 37Z"/><g fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round"><path d="M6 46.5c4.33 0 4.33-4 8.670-4s4.33 4 8.670 4 4.33-4 8.670-4 4.33 4 8.670 4 4.33-4 8.670-4 4.33 4 8.670 4"/><path d="M6 56c4.33 0 4.33-4 8.670-4s4.33 4 8.670 4 4.33-4 8.670-4 4.33 4 8.670 4 4.33-4 8.670-4 4.33 4 8.670 4"/></g></svg>
       <span><span>Recambios</span><span>Costa Rica</span></span>
     </a>
-    <nav aria-label="Principal"><a href="index.html" aria-current="page">Recambios</a><a href="envios.html">Envíos</a><a class="x" href="#contacto">Contacto</a><a class="x" id="navTel"></a></nav>
+    <nav aria-label="Principal"><a href="index.html" aria-current="page">Recambios</a><a href="#catalogo" class="x">Catálogo</a><a href="envios.html">Envíos</a><a class="x" href="#contacto">Contacto</a><a class="x" id="navTel"></a></nav>
   </header>
   <section class="w port">
-    <div class="tit"><h1>¿Qué pieza<br>necesitas?</h1><p>Tócala en el coche o elígela en la lista. Te contestamos por WhatsApp con disponibilidad y precio.</p></div>
+    <div class="tit"><h1>¿Qué pieza<br>necesitas?</h1><form class="busca" id="busca" role="search"><label for="q">Código de motor, marca, modelo o referencia</label><div><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="BKC, Golf V, M57D30…"><button class="btn">Buscar</button></div></form></div>
+    <p class="guia">¿No sabes el código? Toca la pieza en el coche y te la buscamos.</p>
     <div class="coche">
       <svg viewBox="40 36 860 324" id="coche" aria-hidden="true">
         <ellipse class="deco" cx="470" cy="349" rx="420" ry="7" fill="#063d25"/>
@@ -178,8 +210,22 @@ footer{background:var(--hondo);color:#fff}
 <div class="banda" aria-hidden="true"></div>
 
 <main>
-<section class="sec" id="pedido"><div class="w dos">
-  <div><h2>Dinos qué coche es</h2><p class="sub">Con estos datos comprobamos que la pieza encaja antes de darte precio.</p></div>
+<section class="sec" id="catalogo"><div class="w">
+  <h2>Motores y recambios</h2>
+  <p class="sub" style="max-width:62ch">Precios con IVA incluido; el transporte y el montaje van aparte. Antes de que pagues confirmamos la unidad, lo que incluye y que encaja con tu bastidor.</p>
+  <div class="filtros">
+    <div class="campo"><label for="fq">Buscar</label><input id="fq" type="search" autocomplete="off" spellcheck="false"></div>
+    <div class="campo"><label for="fc">Tipo</label><select id="fc"></select></div>
+    <div class="campo"><label for="fm">Marca</label><select id="fm"></select></div>
+    <div class="campo"><label for="fo">Orden</label><select id="fo"><option value="">Añadidos hace poco</option><option value="pa">Precio: de menos a más</option><option value="pd">Precio: de más a menos</option><option value="an">Año: más nuevos</option></select></div>
+  </div>
+  <div class="barra"><p id="ftot" role="status"></p><button class="lk" id="flimp" type="button" hidden>Quitar filtros</button></div>
+  <div class="rej" id="rej"></div>
+  <div class="nada" id="nada" hidden><h3>No está en el catálogo</h3><p>Prueba con otra referencia o <a href="#pedido">pídenosla</a> y la buscamos.</p></div>
+  <p class="masb"><button class="btn l" id="fmas" type="button">Ver más</button></p>
+</div></section>
+<section class="sec ayuda" id="pedido"><div class="w dos">
+  <div><h2>¿No la encuentras? Pídenosla</h2><p class="sub" style="color:var(--tinta)">Con estos datos la buscamos y comprobamos que encaja antes de darte precio.</p></div>
   <form class="form" id="form" novalidate>
     <fieldset><legend>Piezas</legend>
       <ul class="lista" id="lista"></ul>
@@ -210,7 +256,7 @@ footer{background:var(--hondo);color:#fff}
   </form>
 </div></section>
 
-<section class="sec ayuda" id="ayuda"><div class="w dos">
+<section class="sec" id="ayuda"><div class="w dos">
   <div><h2>Para acertar a la primera</h2><p class="sub" style="color:var(--tinta)">Un mismo modelo puede montar piezas distintas. Esto es lo que más ayuda a identificarlas.</p></div>
   <dl class="pistas">
     <div><dt>Número de bastidor</dt><dd>Son 17 letras y cifras. Está en el permiso de circulación, en la casilla E.</dd></div>
@@ -222,11 +268,13 @@ footer{background:var(--hondo);color:#fff}
 </div></section>
 </main>
 
+<dialog id="dlg" aria-labelledby="dT"><button class="cerrar" type="button" id="dX" aria-label="Cerrar">×</button><div class="ficha" id="dF"></div></dialog>
 <footer id="contacto"><div class="w dos sec">
   <h2>Ven a la nave o llámanos</h2>
   <dl class="datos" id="datos"></dl>
 </div><p class="w"><span class="fin" style="display:block">Recambios Costa Rica, Gerindote (Toledo)</span></p></footer>
 
+<script src="catalogo.js"></script>
 <script>
 (() => {
 const $ = id => document.getElementById(id);
@@ -347,6 +395,51 @@ $("form").addEventListener("submit", ev => {
   $("hecho").hidden = false;
 });
 rotulo(); pintar();
+
+/* --- Catálogo --- */
+const {cats, marcas, fuel} = CATALOGO, llano = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const P = CATALOGO.p.map(([ref,n,pre,c,m,f,y,bp,im,d]) => ({ref,n,pre,c,m,f,y,bp,im,d, tn:llano(`${n} ${ref} ${m.map(i => marcas[i]).join(" ")} ${cats[c]}`), t:llano(d)}));
+const eur = c => (c/100).toLocaleString("es-ES",{style:"currency",currency:"EUR",useGrouping:"always"});
+const foto = (p, ancho) => p.im ? el("img",{src:`fotos/${p.im}.webp`,width:720,height:540,loading:ancho?"eager":"lazy",decoding:"async",alt:p.n}) : el("div",{className:"sinf",textContent:"Pide la foto por WhatsApp"});
+const cuantos = (arr, f) => arr.map((nombre,i) => [i,nombre,P.filter(p => f(p,i)).length]);
+$("fc").append(new Option("Todos",""), ...cuantos(cats,(p,i) => p.c===i).map(([i,n,k]) => new Option(`${n} (${k})`,i)));
+$("fm").append(new Option("Todas",""), ...cuantos(marcas,(p,i) => p.m.includes(i)).map(([i,n,k]) => new Option(`${n} (${k})`,i)));
+let res = [], vistos = 0; const PAG = 24;
+function filtrar(){
+  const w = llano($("fq").value).split(/\s+/).filter(Boolean), c = $("fc").value, m = $("fm").value, o = $("fo").value;
+  res = P.filter(p => (c==="" || p.c===+c) && (m==="" || p.m.includes(+m)) && w.every(x => p.tn.includes(x) || p.t.includes(x)));
+  if (w.length && !o) { const k = p => w.filter(x => p.tn.includes(x)).length; res.sort((a,b) => k(b)-k(a)); }
+  if (o) res.sort({pa:(a,b) => a.pre-b.pre, pd:(a,b) => b.pre-a.pre, an:(a,b) => b.y-a.y}[o]);
+  $("ftot").textContent = `${res.length.toLocaleString("es-ES",{useGrouping:"always"})} ${res.length===1?"resultado":"resultados"}`;
+  $("flimp").hidden = !(w.length || c || m); $("nada").hidden = res.length > 0;
+  vistos = 0; $("rej").replaceChildren(); masArt();
+}
+function masArt(){
+  $("rej").append(...res.slice(vistos, vistos+PAG).map(p => el("article",{className:"art"}, foto(p), el("h3",{},el("button",{type:"button",textContent:p.n,onclick:() => abrir(p)})),
+    el("p",{textContent:[p.f>=0 && fuel[p.f], p.ref].filter(Boolean).join(" · ")}), el("p",{className:"pre",textContent:eur(p.pre)}))));
+  vistos = Math.min(vistos+PAG, res.length); $("fmas").hidden = vistos >= res.length;
+}
+$("fmas").onclick = () => { const i = vistos; masArt(); $("rej").children[i]?.querySelector("button").focus({preventScroll:true}); };
+let esp; $("fq").addEventListener("input", () => { clearTimeout(esp); esp = setTimeout(filtrar,160); });
+["fc","fm","fo"].forEach(i => $(i).onchange = filtrar);
+$("flimp").onclick = () => { $("fq").value = $("q").value = $("fc").value = $("fm").value = ""; filtrar(); $("fq").focus(); };
+$("busca").addEventListener("submit", e => { e.preventDefault(); $("fq").value = $("q").value; $("fc").value = $("fm").value = ""; filtrar(); $("catalogo").scrollIntoView(); });
+function abrir(p){
+  const msg = `Hola, me interesa este producto:\n${p.n}\nReferencia: ${p.ref}\nPrecio: ${eur(p.pre)}\n\n¿Está disponible? Mi coche es: `;
+  const fila = (a,b) => b ? [el("dt",{textContent:a}),el("dd",{textContent:b})] : [];
+  $("dF").replaceChildren(foto(p,1), el("div",{}, el("h2",{id:"dT",textContent:p.n}), el("p",{className:"pre"},eur(p.pre)+" ",el("small",{textContent:"IVA incluido"})),
+    el("dl",{},...fila("Referencia",p.ref),...fila("Tipo",cats[p.c]),...fila("Marca",p.m.map(i => marcas[i]).join(", ")),...fila("Combustible",fuel[p.f]),...fila("Año",p.y||"")),
+    el("p",{textContent:p.d}),
+    el("p",{className:"nota",textContent:`${p.bp ? "Pieza bajo pedido. " : ""}Antes del pedido te enviamos fotos de la unidad y confirmamos su estado y la compatibilidad con tu bastidor.`}),
+    el("a",{className:"btn",href:`${wa}?text=${encodeURIComponent(msg)}`,target:"_blank",rel:"noopener",textContent:"Pedir por WhatsApp"})));
+  $("dlg").showModal(); $("dlg").scrollTop = 0; history.replaceState(null,"",`#ref=${encodeURIComponent(p.ref)}`);
+}
+$("dX").onclick = () => $("dlg").close();
+$("dlg").addEventListener("click", e => { if (e.target === $("dlg")) $("dlg").close(); });
+$("dlg").addEventListener("close", () => history.replaceState(null,"",location.pathname+location.search));
+filtrar();
+const enlazada = location.hash.startsWith("#ref=") && P.find(p => p.ref === decodeURIComponent(location.hash.slice(5)));
+if (enlazada) abrir(enlazada);
 })();
 </script>
 </body>

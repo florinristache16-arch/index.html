@@ -130,6 +130,7 @@ dialog::backdrop{background:rgba(6,30,18,.72)}
 .ficha h2{font-size:1.9rem;line-height:1.02;padding-right:44px}
 .ficha dl{display:grid;grid-template-columns:auto 1fr;gap:5px 18px}.ficha dt{color:var(--gris)}.ficha dd{font-weight:600}
 .cerrar{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cielo);font-size:1.5rem;line-height:1;z-index:2}
+.gar{width:100%;border-collapse:collapse;margin-bottom:20px}.gar th,.gar td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid #a9c9b6;vertical-align:top}.gar thead th{border-bottom:2px solid var(--tinta)}.gar tbody th{font-weight:400}.gar td{font-weight:650;white-space:nowrap}.gar~p+p{margin-top:10px}
 /* Matrícula */
 .mat{display:flex;border:2px solid var(--tinta);border-radius:7px;overflow:hidden;background:#fff}
 .mat:focus-within{outline:3px solid var(--verde);outline-offset:2px}
@@ -263,6 +264,28 @@ footer{background:var(--hondo);color:#fff}
     <div><dt>Referencia de la pieza</dt><dd>Suele venir en una pegatina o grabada en la pieza vieja. Cópiala entera, con letras incluidas.</dd></div>
     <div><dt>Una foto</dt><dd>De la pieza y de su conector, si lo tiene. Mándala en el mismo chat.</dd></div>
     <div><dt>El lado</dt><dd>Lo contamos sentados al volante: conductor o acompañante.</dd></div>
+  </dl>
+</div></section>
+<section class="sec ayuda" id="garantia"><div class="w dos">
+  <div><h2>Garantía</h2><p class="sub" style="color:var(--tinta)">Todas las piezas son usadas y llevan garantía desde el día de la entrega. Guarda la factura: ahí figuran la pieza y su plazo.</p></div>
+  <div>
+    <table class="gar"><thead><tr><th scope="col">Pieza</th><th scope="col">Particular</th><th scope="col">Taller o empresa</th></tr></thead><tbody>
+      <tr><th scope="row">Motores</th><td>1 año</td><td>1 año</td></tr>
+      <tr><th scope="row">Cajas de cambios</th><td>1 año</td><td>6 meses</td></tr>
+      <tr><th scope="row">Turbo, inyección, alternador, compresor y culata</th><td>1 año</td><td>3 meses</td></tr>
+      <tr><th scope="row">Resto de piezas</th><td>1 año</td><td>1 mes</td></tr>
+    </tbody></table>
+    <p>Si la pieza falla por un defecto suyo, la reparamos o la cambiamos sin coste. Si no se puede, te rebajamos el precio o te devolvemos el dinero.</p>
+    <p class="nota">No cubre los daños por un montaje incorrecto, por falta de aceite o refrigerante, ni el desgaste normal por el uso.</p>
+  </div>
+</div></section>
+<section class="sec" id="devoluciones"><div class="w dos">
+  <div><h2>Transporte y devoluciones</h2><p class="sub" style="color:var(--tinta)">Antes de mandar nada, escríbenos por WhatsApp con la referencia y fotos de la pieza.</p></div>
+  <dl class="pistas">
+    <div><dt>Envío del pedido</dt><dd>Lo paga el cliente. Te decimos el precio antes de confirmar.</dd></div>
+    <div><dt>Si la pieza falla</dt><dd>Nos la mandas y la revisamos. Si el fallo es de la pieza, te devolvemos lo que hayas pagado por el transporte.</dd></div>
+    <div><dt>Si se ha roto por el uso o el montaje</dt><dd>No entra en garantía y el transporte corre por tu cuenta. Te explicamos qué hemos encontrado y te mandamos fotos.</dd></div>
+    <div><dt>Si cambias de idea</dt><dd>Si eres particular y has comprado a distancia, tienes 14 días desde que la recibes. Pagas la vuelta y te devolvemos el precio y el envío estándar de ida. Si la pieza se ha montado o dañado, podemos descontar lo que haya perdido de valor.</dd></div>
   </dl>
 </div></section>
 </main>
@@ -428,7 +451,7 @@ function abrir(p){
   const msg = `Hola, me interesa este producto:\n${p.n}\nReferencia: ${p.ref}\nPrecio: ${eur(p.pre)}\n\n¿Está disponible? Mi coche es: `;
   const fila = (a,b) => b ? [el("dt",{textContent:a}),el("dd",{textContent:b})] : [];
   $("dF").replaceChildren(foto(p,1), el("div",{}, el("h2",{id:"dT",textContent:p.n}), el("p",{className:"pre"},eur(p.pre)+" ",el("small",{textContent:"IVA incluido"})),
-    el("dl",{},...fila("Referencia",p.ref),...fila("Tipo",cats[p.c]),...fila("Marca",p.m.map(i => marcas[i]).join(", ")),...fila("Combustible",fuel[p.f]),...fila("Año",p.y||""),...p.ft.flatMap(([a,b]) => fila(a,b))),
+    el("dl",{},...fila("Referencia",p.ref),...fila("Tipo",cats[p.c]),...fila("Marca",p.m.map(i => marcas[i]).join(", ")),...fila("Combustible",fuel[p.f]),...fila("Año",p.y||""),...p.ft.flatMap(([a,b]) => fila(a,b)),...fila("Garantía","1 año para particulares")),
     p.d ? el("p",{textContent:p.d}) : "",
     el("p",{className:"nota",textContent:`${p.bp ? "Pieza bajo pedido. " : ""}Antes del pedido te enviamos fotos de la unidad y confirmamos su estado y la compatibilidad con tu bastidor.`}),
     el("a",{className:"btn",href:`${wa}?text=${encodeURIComponent(msg)}`,target:"_blank",rel:"noopener",textContent:"Pedir por WhatsApp"})));

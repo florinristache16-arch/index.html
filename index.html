@@ -19,7 +19,8 @@ const CONFIG = {
   email:     "recambioscostarica@gmail.com",
   direccion: "C. Sector 18.I, Calle B, nave 14 (frente a MA Motor), Gerindote (Toledo)",
   mapa:      "MA Motor, Calle Sector 18.I Calle B, Gerindote, Toledo",   // lo que se busca en Google Maps
-  horario:   ""
+  horario:   "",
+  panel:     ""    // dirección del panel de precios; vacío = la web usa solo catalogo.js
 };
 /* Piezas de mecánica que salen como botones. Añade o quita las que quieras. */
 const MECANICA = ["Motor","Caja de cambios","Turbo","Alternador","Motor de arranque","Batería","Radiador","Compresor de aire","Inyectores","Embrague","Frenos","Amortiguadores","Centralita","Catalizador"];
@@ -412,13 +413,28 @@ $("form").addEventListener("submit", ev => {
 rotulo(); pintar();
 
 /* --- Catálogo --- */
+(async () => {
 const {cats, marcas, fuel} = CATALOGO, llano = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-const P = CATALOGO.p.map(([ref,n,pre,c,m,f,y,bp,im,ft,d]) => ({ref,n,pre,c,m,f,y,bp,im,ft,d, tn:llano(`${n} ${ref} ${m.map(i => marcas[i]).join(" ")} ${cats[c]}`), t:llano(ft.map(x => x[1]).join(" ")+" "+d)}));
+const conTexto = p => Object.assign(p,{tn:llano(`${p.n} ${p.ref} ${p.m.map(i => marcas[i]).join(" ")} ${cats[p.c]}`), t:llano(p.ft.map(x => x[1]).join(" ")+" "+p.d)});
+let P = CATALOGO.p.map(([ref,n,pre,c,m,f,y,bp,im,ft,d]) => conTexto({ref,n,pre,c,m,f,y,bp,im,ft,d}));
+// Precios y productos cambiados desde el panel. Si el panel no responde, la web usa el catálogo tal cual.
+function ponerCambios(j){
+  const ya = new Map(P.map(p => [p.ref,p])), nuevos = [];
+  for (const [ref,x] of Object.entries(j)) {
+    let p = ya.get(ref);
+    if (!p) { if (!x.nuevo) continue; p = {ref,n:"",pre:0,c:x.c,m:x.m.filter(i => marcas[i]),f:x.f,y:x.y,bp:0,im:0,ft:[],d:""}; nuevos.push(p); }
+    for (const k of ["n","pre","d"]) if (x[k] !== undefined) p[k] = x[k];
+    if (x.foto) p.im = `${CONFIG.panel}/foto/${ref}?v=${x.foto}`;
+    p.e = x.e; conTexto(p);
+  }
+  P = [...nuevos,...P].filter(p => p.e !== "oculto");
+}
 const eur = c => (c/100).toLocaleString("es-ES",{style:"currency",currency:"EUR",useGrouping:"always"});
-const foto = (p, ancho) => p.im ? el("img",{src:`fotos/${p.im}.webp`,width:720,height:540,loading:ancho?"eager":"lazy",decoding:"async",alt:p.n}) : el("div",{className:"sinf",textContent:"Pide la foto por WhatsApp"});
+const foto = (p, ancho) => p.im ? el("img",{src:typeof p.im === "string" ? p.im : `fotos/${p.im}.webp`,width:720,height:540,loading:ancho?"eager":"lazy",decoding:"async",alt:p.n}) : el("div",{className:"sinf",textContent:"Pide la foto por WhatsApp"});
 const cuantos = (arr, f) => arr.map((nombre,i) => [i,nombre,P.filter(p => f(p,i)).length]);
-$("fc").append(new Option("Todos",""), ...cuantos(cats,(p,i) => p.c===i).map(([i,n,k]) => new Option(`${n} (${k})`,i)));
-$("fm").append(new Option("Todas",""), ...cuantos(marcas,(p,i) => p.m.includes(i)).map(([i,n,k]) => new Option(`${n} (${k})`,i)));
+const rellenar = () => { for (const i of ["fc","fm"]) { const v = $(i).value; $(i).replaceChildren(); i === "fc" ? ponTipos() : ponMarcas(); $(i).value = v; } };
+const ponTipos = () => $("fc").append(new Option("Todos",""), ...cuantos(cats,(p,i) => p.c===i).map(([i,n,k]) => new Option(`${n} (${k})`,i)));
+const ponMarcas = () => $("fm").append(new Option("Todas",""), ...cuantos(marcas,(p,i) => p.m.includes(i)).map(([i,n,k]) => new Option(`${n} (${k})`,i)));
 let res = [], vistos = 0; const PAG = 24;
 function filtrar(){
   const w = llano($("fq").value).split(/\s+/).filter(Boolean), c = $("fc").value, m = $("fm").value, o = $("fo").value;
@@ -432,7 +448,7 @@ function filtrar(){
 }
 function masArt(){
   $("rej").append(...res.slice(vistos, vistos+PAG).map(p => el("article",{className:"art"}, foto(p), el("h3",{},el("button",{type:"button",textContent:p.n,onclick:() => abrir(p)})),
-    el("p",{textContent:[p.f>=0 && fuel[p.f], p.ref].filter(Boolean).join(" · ")}), el("p",{className:"pre",textContent:eur(p.pre)}))));
+    el("p",{textContent:[p.f>=0 && fuel[p.f], p.ref].filter(Boolean).join(" · ")}), el("p",{className:"pre",textContent:p.e ? "Vendido" : eur(p.pre)}))));
   vistos = Math.min(vistos+PAG, res.length); $("fmas").hidden = vistos >= res.length;
 }
 $("fmas").onclick = () => { const i = vistos; masArt(); $("rej").children[i]?.querySelector("button").focus({preventScroll:true}); };
@@ -441,21 +457,23 @@ let esp; $("fq").addEventListener("input", () => { clearTimeout(esp); esp = setT
 $("flimp").onclick = () => { $("fq").value = $("q").value = $("fc").value = $("fm").value = ""; filtrar(); $("fq").focus(); };
 $("busca").addEventListener("submit", e => { e.preventDefault(); $("fq").value = $("q").value; $("fc").value = $("fm").value = ""; filtrar(); $("catalogo").scrollIntoView(); });
 function abrir(p){
-  const msg = `Hola, me interesa este producto:\n${p.n}\nReferencia: ${p.ref}\nPrecio: ${eur(p.pre)}\n\n¿Está disponible? Mi coche es: `;
+  const msg = p.e ? `Hola, busco uno como este, que ya está vendido:\n${p.n}\nReferencia: ${p.ref}\n\n¿Tenéis otro? Mi coche es: ` : `Hola, me interesa este producto:\n${p.n}\nReferencia: ${p.ref}\nPrecio: ${eur(p.pre)}\n\n¿Está disponible? Mi coche es: `;
   const fila = (a,b) => b ? [el("dt",{textContent:a}),el("dd",{textContent:b})] : [];
-  $("dF").replaceChildren(foto(p,1), el("div",{}, el("h2",{id:"dT",textContent:p.n}), el("p",{className:"pre"},eur(p.pre)+" ",el("small",{textContent:"IVA incluido"})),
+  $("dF").replaceChildren(foto(p,1), el("div",{}, el("h2",{id:"dT",textContent:p.n}), p.e ? el("p",{className:"pre",textContent:"Vendido"}) : el("p",{className:"pre"},eur(p.pre)+" ",el("small",{textContent:"IVA incluido"})),
     el("dl",{},...fila("Referencia",p.ref),...fila("Tipo",cats[p.c]),...fila("Marca",p.m.map(i => marcas[i]).join(", ")),...fila("Combustible",fuel[p.f]),...fila("Año",p.y||""),...p.ft.flatMap(([a,b]) => fila(a,b)),...fila("Garantía","1 año, según condiciones")),
     p.d ? el("p",{textContent:p.d}) : "",
     el("p",{className:"nota",textContent:`${p.bp ? "Pieza bajo pedido. " : ""}Antes del pedido te enviamos fotos de la unidad y confirmamos su estado y la compatibilidad con tu bastidor.`}),
-    el("a",{className:"btn",href:`${wa}?text=${encodeURIComponent(msg)}`,target:"_blank",rel:"noopener",textContent:"Pedir por WhatsApp"})));
+    el("a",{className:"btn",href:`${wa}?text=${encodeURIComponent(msg)}`,target:"_blank",rel:"noopener",textContent:p.e ? "Preguntar por otro igual" : "Pedir por WhatsApp"})));
   $("dlg").showModal(); $("dlg").scrollTop = 0; history.replaceState(null,"",`#ref=${encodeURIComponent(p.ref)}`);
 }
 $("dX").onclick = () => $("dlg").close();
 $("dlg").addEventListener("click", e => { if (e.target === $("dlg")) $("dlg").close(); });
 $("dlg").addEventListener("close", () => history.replaceState(null,"",location.pathname+location.search));
-filtrar();
+if (CONFIG.panel) try { ponerCambios(await (await fetch(CONFIG.panel+"/cambios.json",{signal:AbortSignal.timeout(2500)})).json()); } catch {}
+rellenar(); filtrar();
 const enlazada = location.hash.startsWith("#ref=") && P.find(p => p.ref === decodeURIComponent(location.hash.slice(5)));
 if (enlazada) abrir(enlazada);
+})();
 })();
 </script>
 </body>

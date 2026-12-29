@@ -1,5 +1,8 @@
-# Recambios Costa Rica: web de envíos
+# Recambios Costa Rica
 
-Página completa en un solo archivo: `index.html`. Ábrela en el navegador o súbela a cualquier alojamiento.
+- `index.html`: pedir recambios por WhatsApp, eligiendo la pieza sobre el coche.
+- `envios.html`: calcular un envío y pedir la recogida.
+- `logo/`: logo para fondo claro y oscuro, e imagen de perfil para WhatsApp.
 
-Para adaptarla, edita el bloque `CONFIG` al principio de `index.html`: nombre, contacto, tarifas, zonas y plazos. Las tarifas y los envíos del buscador son de ejemplo.
+Los datos del negocio están en el bloque `CONFIG` al principio de cada página.
+Las tarifas y los envíos del buscador de `envios.html` son de ejemplo.

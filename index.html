@@ -242,7 +242,7 @@ function ponerCambios(j){
   P = [...nuevos,...P].filter(p => p.e !== "oculto");
 }
 const eur = c => (c/100).toLocaleString("es-ES",{style:"currency",currency:"EUR",useGrouping:"always"});
-const foto = (p, ancho) => p.im ? el("img",{src:typeof p.im === "string" ? p.im : `fotos/${p.im}.webp`,width:720,height:540,loading:ancho?"eager":"lazy",decoding:"async",alt:p.n}) : el("div",{className:"sinf",textContent:"Sin foto"});
+const foto = (p, ancho) => p.im ? el("img",{src:typeof p.im === "string" ? p.im : `fotos/${p.im}.webp?v=2`,width:720,height:540,loading:ancho?"eager":"lazy",decoding:"async",alt:p.n}) : el("div",{className:"sinf",textContent:"Sin foto"});
 const cuantos = (arr, f) => arr.map((nombre,i) => [i,nombre,P.filter(p => f(p,i)).length]);
 const rellenar = () => { for (const i of ["fc","fm"]) { const v = $(i).value; $(i).replaceChildren(); i === "fc" ? ponTipos() : ponMarcas(); $(i).value = v; } };
 const ponTipos = () => $("fc").append(new Option("Todos",""), ...cuantos(cats,(p,i) => p.c===i).map(([i,n,k]) => new Option(`${n} (${k})`,i)));

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Remi rumano</title>
-<meta name="claude:search" content="Juego de remi, el rummy rumano de fichas, para jugar en el navegador contra uno a tres rivales del ordenador. Se roban y descartan fichas, se forman grupos y escaleras y se cierra la ronda, en las variantes remi etalat y remi pe tablă. Mesa roja con bordado rumano, fichas de marfil y atril de madera. Parecido a Rummikub, rummy u okey.">
+<meta name="claude:search" content="Juego de remi, el rummy rumano de fichas, para jugar en el navegador contra uno a tres rivales del ordenador o en una mesa con amigos. Se roban y descartan fichas, se forman grupos y escaleras y se cierra la ronda, en las variantes remi etalat y remi pe tablă. Mesa roja con bordado rumano, fichas de marfil y atril de madera. Parecido a Rummikub, rummy u okey.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Yeseva+One&display=swap">
 <style>
@@ -48,7 +48,7 @@ button.meld.can{box-shadow:0 0 0 2px var(--gold)}
 .slot .t.fresh{background:#ffe9a6}
 #acts{background:var(--wood2);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px 10px max(10px,env(safe-area-inset-bottom))}
 #acts button,dialog button{min-height:44px;padding:0 14px;border-radius:10px;background:#4d270d;color:var(--ivory);font-weight:500}
-#acts .main,dialog .main{background:var(--gold);color:var(--ink)}
+#acts .main,dialog button.main,dialog a.main{background:var(--gold);color:var(--ink)}
 #acts button:disabled{opacity:.45;cursor:default}
 .ghost{position:fixed;z-index:9;pointer-events:none;transform:translate(-50%,-60%) rotate(4deg)}
 dialog{border:0;border-radius:16px;padding:22px;width:min(560px,calc(100vw - 24px));max-height:88vh;overflow:auto;background:var(--ivory);color:var(--ink)}
@@ -58,19 +58,24 @@ dialog h3{margin:16px 0 4px;font-size:17px}dialog ul{margin:0;padding-left:20px}
 fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;margin-bottom:6px}
 label{display:flex;gap:10px;align-items:center;min-height:44px}
 input{width:20px;height:20px;accent-color:var(--cloth);flex:none}
+input[type=text]{width:100%;height:48px;font:500 18px Rubik,system-ui,sans-serif;padding:0 12px;border:2px solid var(--wood);border-radius:10px;background:#fff;color:var(--ink);flex:1}
+[hidden]{display:none!important}
+#rCode{font:400 44px/1.1 "Yeseva One",Georgia,serif;letter-spacing:.08em;color:var(--cloth);margin:0}
+#rList{list-style:none;padding:0;margin:14px 0}#rList li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #2a0d0c33}
+.err{color:#a30f1c;font-weight:500;min-height:1.4em}a.main{color:var(--ink);display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-weight:500;text-decoration:none}
 .row{display:flex;gap:18px;flex-wrap:wrap}.end{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:8px 4px;border-bottom:1px solid #2a0d0c33;font-variant-numeric:tabular-nums}
 td:first-child,th:first-child{text-align:left}tr.w{font-weight:700;color:var(--cloth)}
 #won{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}#won .meld{background:var(--cloth)}
 @media(max-width:600px){
 .foe{flex-direction:column;text-align:center;gap:2px}.foe svg{width:44px;height:44px}
-header{gap:0}header button{padding:0 8px;font-size:15px}
+header{gap:0}header button{padding:0 7px;font-size:15px}
 main{flex-direction:column;gap:8px}#piles{flex-direction:row;width:100%}#piles button{display:flex;align-items:center;gap:10px;text-align:left}#piles .t{width:36px;margin:0 0 4px}
 #felt{padding:8px;gap:7px}.meld .t{width:28px}#acts{gap:6px}#acts button{padding:0 10px;font-size:15px}#rack{gap:8px 3px}
 }
 @media(max-height:620px){.stitch{height:9px}.foe svg{width:36px;height:36px}#msg{min-height:30px}.slot{max-height:56px}}
 </style></head><body>
-<header><h1>Remi</h1><button id="bScore">Puntos</button><button id="bRules">Reglas</button><button id="bNew">Nueva partida</button></header>
+<header><h1>Remi</h1><button id="bScore">Puntos</button><button id="bRules">Reglas</button><button id="bNew">Nueva</button><button id="bRoom">Amigos</button></header>
 <svg class="stitch" aria-hidden="true"><defs><pattern id="st" width="54" height="18" patternUnits="userSpaceOnUse"><path fill="#8f1d26" d="M24 0h6v3h3v3h3v6h-3v3h-3v3h-6v-3h-3v-3h-3V6h3V3h3zM0 6h3v6H0zM51 6h3v6h-3zM6 3h3v3H6zM6 12h3v3H6zM45 3h3v3h-3zM45 12h3v3h-3zM9 7.500h3v3H9zM42 7.500h3v3h-3z"/><path fill="#1c1a1a" d="M25.500 7.500h3v3h-3zM3 0h3v3H3zM3 15h3v3H3zM48 0h3v3h-3zM48 15h3v3h-3z"/></pattern></defs><rect width="100%" height="100%" fill="url(#st)"/></svg>
 <section id="foes" aria-label="Rivales"></section>
 <main><div id="piles"></div><div id="felt"></div></main>
@@ -90,221 +95,39 @@ main{flex-direction:column;gap:8px}#piles{flex-direction:row;width:100%}#piles b
 <p>Hay 106 fichas: del 1 al 13 en cuatro colores, dos veces, y 2 comodines. Recibes 14; quien empieza tiene 15 y no roba.</p>
 <h3>Combinaciones</h3><ul><li>Grupo: 3 o 4 fichas del mismo número y distinto color.</li><li>Escalera: 3 o más números seguidos del mismo color. El 1 va antes del 2 o después del 13.</li><li>Cada combinación admite un comodín como máximo.</li></ul>
 <h3>Tu turno</h3><ul><li>Roba del mazo o coge el último descarte.</li><li>Toca las fichas para elegirlas, o arrástralas por el atril, a una combinación o al descarte.</li><li>Termina descartando una ficha.</li></ul>
+<h3>Con amigos</h3><ul><li>De 2 a 4 jugadores, cada uno en su móvil u ordenador, con o sin rivales del ordenador.</li><li>Si a alguien se le corta la conexión en su turno, el ordenador juega por él a los 45 segundos hasta que vuelva.</li></ul>
 <h3>Remi etalat</h3><ul><li>Tu primera bajada debe sumar al menos 45 puntos en el mismo turno, con una o varias combinaciones.</li><li>Después puedes añadir fichas a cualquier combinación, o cambiar un comodín por la ficha que sustituye.</li><li>Si coges el descarte, tienes que usarlo en ese turno.</li><li>Cierras al descartar tu última ficha.</li><li>Valores: del 2 al 9, 5 puntos; del 10 al 13, 10. El 1 vale 5 en 1-2-3, 10 tras el 13 y 25 en un grupo. En la mano, el 1 cuenta 25 y el comodín 50.</li><li>Al final sumas lo bajado y restas lo que te queda. Cerrar da 50 más. Si no has bajado, pierdes 100.</li></ul>
 <h3>Remi pe tablă</h3><ul><li>Cierras cuando 14 fichas forman combinaciones y descartas la que sobra.</li><li>Cerrar da 100 puntos, o 200 sin comodines. Los demás restan sus fichas sueltas.</li></ul>
 <p>Si se agota el mazo, la ronda termina sin que nadie cierre. Los puntos y las reglas cambian de una casa a otra; estas son las de esta mesa.</p>
 <div class="end"><button class="main">Volver al juego</button></div></form></dialog>
 
+<dialog id="dRoom"><h2>Jugar con amigos</h2>
+<div id="rOff"><p>Las mesas para varias personas están en la versión web del juego. No hace falta registrarse.</p><div class="end"><button type="button" data-x>Cerrar</button><a class="main" id="rLink" target="_blank" rel="noopener">Abrir la versión web</a></div></div>
+<form id="rJoin"><label for="rName">Tu nombre</label><input type="text" id="rName" maxlength="14" autocomplete="nickname" required>
+<div class="end" style="justify-content:flex-start"><button type="button" class="main" id="rNew">Crear una mesa</button></div>
+<p id="rOr">O entra en la mesa de otra persona:</p><label for="rIn">Código de la mesa</label><div class="row" style="flex-wrap:nowrap;gap:8px"><input type="text" id="rIn" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Entrar</button></div>
+<div class="end"><button type="button" data-x>Cerrar</button></div></form>
+<div id="rIns"><p>Pasa este código o el enlace a los demás:</p><p id="rCode"></p><div class="row" style="gap:8px;margin-top:10px"><button type="button" id="rCopy">Copiar enlace</button><button type="button" id="rShare">Compartir</button></div>
+<ul id="rList"></ul><p id="rWait"></p>
+<form id="rHost"><fieldset><legend>Variante</legend><div class="row"><label><input type="radio" name="rm" id="rmE" value="etalat" checked>Remi etalat</label><label><input type="radio" name="rm" id="rmT" value="tabla">Remi pe tablă</label></div></fieldset>
+<fieldset><legend>Rivales del ordenador</legend><div class="row" id="rBots"></div></fieldset></form>
+<div class="end"><button type="button" id="rLeave">Salir de la mesa</button><button type="button" data-x id="rBack">Volver al juego</button><button type="button" class="main" id="rGo"></button></div></div>
+<p class="err" id="rErr" role="alert"></p></dialog>
+
 <dialog id="dEnd"><h2 id="eT"></h2><table id="eS"></table><div id="won"></div><div class="end"><button class="main" id="eGo"></button></div></dialog>
 
+<script src="logic.js"></script>
 <script>
 {
-//<LOGIC>
-const CN=['rojo','amarillo','azul','negro'], NAMES=['Tú','Bunica','Nea Ion','Tanti Mia'];
-let G;
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a};
-const label=t=>t.j?'comodín':t.n+' '+CN[t.c];
-const face=n=>n>9?10:5;                                   // n va de 1 a 14; 14 es el 1 tras el 13
-const handVal=t=>t.j?50:t.n===1?25:face(t.n);
-const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
-const bare=t=>t.j?{id:t.id,j:1}:{id:t.id,c:t.c,n:t.n};
+const R=createRemi(), {tryAdd,best,closing,label}=R;
 
-// Ordena y valida una combinación; null si no vale.
-function classify(ts){
-  const r=ts.filter(t=>!t.j).map(bare), J=ts.filter(t=>t.j).map(bare), L=ts.length;
-  if(L<3||J.length>1) return null;
-  if(r.every(t=>t.n===r[0].n)&&new Set(r.map(t=>t.c)).size===r.length&&L<=4){
-    if(J[0]) r.push({...J[0],as:{c:[0,1,2,3].find(c=>!r.some(t=>t.c===c)),n:r[0].n}});
-    return {type:'g',tiles:r};
-  }
-  if(L>13||!r.every(t=>t.c===r[0].c)) return null;
-  for(const hi of [1,0]){                                // probar el 1 alto y luego bajo
-    const s=r.map(t=>({t,n:hi&&t.n===1?14:t.n})).sort((a,b)=>a.n-b.n);
-    let joker=J[0], ok=true; const out=[];
-    for(const x of s){
-      const p=out.length?out[out.length-1].n+1:x.n;
-      if(x.n===p) out.push(x);
-      else if(x.n===p+1&&joker){out.push({t:{...joker,as:{c:x.t.c,n:p}},n:p},x);joker=null}
-      else{ok=false;break}
-    }
-    if(!ok) continue;
-    if(joker){
-      const last=out[out.length-1].n, first=out[0].n;
-      if(last<14) out.push({t:{...joker,as:{c:r[0].c,n:last+1}}});
-      else out.unshift({t:{...joker,as:{c:r[0].c,n:first-1}}});
-    }
-    return {type:'r',tiles:out.map(x=>x.t)};
-  }
-  return null;
-}
-function meldPts(m){
-  if(m.type==='g'){const n=m.tiles.find(t=>!t.j).n;return m.tiles.length*(n===1?25:face(n))}
-  return sum(m.tiles,t=>{const i=m.tiles.indexOf(t);return t.j?face(t.as.n):t.n===1&&i>0?10:face(t.n)});
-}
-// Añade una ficha, o la cambia por el comodín que la sustituye.
-function tryAdd(m,t){
-  const j=m.tiles.find(x=>x.j);
-  if(j&&!t.j){
-    const same=m.type==='g'?t.n===j.as.n&&!m.tiles.some(x=>!x.j&&x.c===t.c):t.c===j.as.c&&t.n===(j.as.n===14?1:j.as.n);
-    if(same){const k=classify(m.tiles.map(x=>x.j?t:x));if(k) return {m:k,joker:bare(j)}}
-  }
-  const k=classify([...m.tiles,t]); return k&&k.type===m.type?{m:k}:null;
-}
-
-// Todas las combinaciones básicas: escaleras de 3 a 5 y grupos, con y sin comodín.
-const kind=(c,n)=>c*13+(n===14?1:n)-1, ALL=[];
-{
-  const put=(ks,pts)=>{ALL.push({ks,j:0,pts});ks.forEach((_,i)=>ALL.push({ks:ks.filter((_,x)=>x!==i),j:1,pts}))};
-  for(let c=0;c<4;c++)for(let L=3;L<6;L++)for(let s=1;s+L<=15;s++){
-    const ns=Array.from({length:L},(_,i)=>s+i);put(ns.map(n=>kind(c,n)),sum(ns,face))}
-  for(let n=1;n<14;n++)for(const cs of [[0,1,2],[0,1,3],[0,2,3],[1,2,3],[0,1,2,3]]) put(cs.map(c=>kind(c,n)),cs.length*(n===1?25:face(n)));
-}
-// Mejor reparto de una mano. mode: 'n' = más fichas, 'pts' = más puntos.
-function best(hand,mode='n',first){
-  const by={}, js=[];
-  for(const t of [...hand].sort((a,b)=>(b.id===first)-(a.id===first))) t.j?js.push(t):(by[kind(t.c,t.n)]??=[]).push(t);
-  const K=Object.keys(by).map(Number), at=new Map(K.map((k,i)=>[k,i])), U=K.map(()=>[]);
-  for(const m of ALL){
-    if(m.j>js.length||!m.ks.every(k=>at.has(k))) continue;
-    const e={is:m.ks.map(k=>at.get(k)),j:m.j,v:mode==='n'?(m.ks.length+m.j)*100+m.pts*.1:m.pts+(m.ks.length+m.j)*.01};
-    e.is.forEach(i=>U[i].push(e));
-  }
-  const memo=new Map();
-  const go=(rem,j)=>{
-    const i=rem.findIndex(x=>x>0); if(i<0) return {v:0};
-    const key=rem.join('')+j; if(memo.has(key)) return memo.get(key);
-    const a=rem.slice(); a[i]--; let s=go(a,j), b={v:s.v,nx:s};
-    for(const e of U[i]){
-      if(e.j>j||!e.is.every(x=>rem[x]>0)) continue;
-      const q=rem.slice(); e.is.forEach(x=>q[x]--);
-      s=go(q,j-e.j); if(s.v+e.v>b.v) b={v:s.v+e.v,e,nx:s};
-    }
-    memo.set(key,b); return b;
-  };
-  const melds=[]; let x=go(K.map(k=>by[k].length),js.length);
-  for(;x;x=x.nx) if(x.e){const ts=x.e.is.map(i=>by[K[i]].shift());if(x.e.j) ts.push(js.shift());melds.push(classify(ts))}
-  const used=new Set(melds.flatMap(m=>m.tiles.map(t=>t.id)));
-  return {melds,rest:hand.filter(t=>!used.has(t.id)),pts:sum(melds,meldPts)};
-}
-// Cierre pe tablă: qué ficha descartar para que todo lo demás combine.
-function closing(hand){
-  const b=best(hand); if(b.rest.length>1) return null;
-  if(b.rest.length===1&&b.rest[0].id!==G.taken) return {d:b.rest[0],melds:b.melds};
-  for(const d of hand){if(d.id===G.taken) continue;const x=best(hand.filter(t=>t!==d));if(!x.rest.length) return {d,melds:x.melds}}
-  return null;
-}
-
-function newMatch(mode,foes){G={mode,round:0,starter:Math.floor(Math.random()*(foes+1)),P:Array.from({length:foes+1},(_,i)=>({name:NAMES[i],total:0}))};deal()}
-function deal(){
-  const d=[]; let id=0;
-  for(let k=0;k<2;k++){for(let c=0;c<4;c++)for(let n=1;n<14;n++)d.push({id:id++,c,n});d.push({id:id++,j:1})}
-  shuffle(d); G.round++; G.turn=G.starter; G.starter=(G.starter+1)%G.P.length;
-  G.P.forEach((p,i)=>Object.assign(p,{hand:d.splice(0,i===G.turn?15:14),opened:false,pts:0,said:''}));
-  Object.assign(G,{pile:d,disc:[],table:[],phase:'play',taken:null,staged:0,undo:[],over:null,slots:[],fresh:null,mid:0,recent:[]});
-}
-const me=()=>G.P[G.turn];
-const snap=()=>{const {undo,slots,...s}=G;return JSON.stringify(s)};
-const restore=s=>{const {undo,slots}=G;G={...JSON.parse(s),undo,slots}};
-function draw(from){
-  const t=from==='pile'?G.pile.pop():G.disc.pop(); me().hand.push(t); G.phase='play'; G.fresh=t.id;
-  G.taken=from==='pile'?null:t.id; return t;
-}
-// Jugar una ficha idéntica a la cogida también cuenta como usarla.
-function markUsed(ts){const k=me().hand.find(t=>t.id===G.taken);if(k&&ts.some(t=>k.j?t.j:t.c===k.c&&t.n===k.n)) G.taken=null}
-function lay(ids){
-  const p=me(), ts=p.hand.filter(t=>ids.includes(t.id)), m=classify(ts);
-  if(!m) return 'Esas fichas no forman un grupo ni una escalera.';
-  if(ts.length>=p.hand.length) return 'Guarda una ficha para el descarte final.';
-  const v=meldPts(m); markUsed(ts); p.hand=p.hand.filter(t=>!ids.includes(t.id)); p.pts+=v; G.staged+=v;
-  if(G.staged>=45) p.opened=true;
-  G.table.push({...m,id:++G.mid}); G.recent.push(G.mid); return '';
-}
-function addTo(mid,id){
-  const p=me(), i=G.table.findIndex(m=>m.id===mid), t=p.hand.find(t=>t.id===id);
-  if(!p.opened) return 'Antes de añadir fichas tienes que bajar 45 puntos.';
-  const r=tryAdd(G.table[i],t); if(!r) return `El ${label(t)} no encaja ahí.`;
-  if(p.hand.length<2&&!r.joker) return 'Guarda una ficha para el descarte final.';
-  markUsed([t]); p.pts+=meldPts(r.m)-meldPts(G.table[i]); p.hand=p.hand.filter(x=>x!==t); if(r.joker) p.hand.push(r.joker);
-  G.table[i]={...r.m,id:mid}; if(!G.recent.includes(mid)) G.recent.push(mid); return '';
-}
-function whyNot(id){                                      // motivo por el que no se puede descartar
-  const p=me(), k=p.hand.find(t=>t.id===G.taken);
-  if(G.mode==='tabla') return id===G.taken?'No puedes descartar la ficha que acabas de coger.':'';
-  if(G.staged&&!p.opened) return `Llevas ${G.staged} puntos de 45. Baja más o deshaz.`;
-  if(k) return `Has cogido el ${label(k)}: úsalo en este turno o deshaz.`;
-  return '';
-}
-function discard(id){
-  const p=me(), t=p.hand.find(t=>t.id===id); p.hand=p.hand.filter(x=>x!==t); G.disc.push(t);
-  if(!p.hand.length) return finish(G.turn);
-  G.turn=(G.turn+1)%G.P.length; G.phase='draw'; G.taken=null; G.staged=0; G.undo=[]; G.fresh=null; G.recent=[];
-  if(!G.pile.length) finish(-1);
-}
-function finish(w,melds){
-  const rows=G.P.map((p,i)=>{
-    let d;
-    if(G.mode==='etalat') d=(p.opened?p.pts-sum(p.hand,handVal):-100)+(i===w?50:0);
-    else if(w<0) d=0;
-    else if(i===w) d=melds.some(m=>m.tiles.some(t=>t.j))?100:200;
-    else d=-sum(best(p.hand,'pts').rest,handVal);
-    p.total+=d; return d;
-  });
-  G.over={w,rows,melds:melds||[]}; G.undo=[];
-}
-
-// Rivales
-function keepValue(t,hand){
-  if(t.j) return 999;
-  let s=0;
-  for(const o of hand){
-    if(o.id===t.id||o.j) continue;
-    if(o.n===t.n) s+=o.c===t.c?-1:2;
-    else if(o.c===t.c){const d=Math.min(Math.abs(o.n-t.n),Math.abs((o.n===1?14:o.n)-(t.n===1?14:t.n)));s+=d===1?3:d===2?2:0}
-  }
-  return s-handVal(t)*(G.mode==='etalat'?.06:.02);
-}
-function botPlay(){
-  const p=me(), mode=p.opened?'n':'pts'; let s=best(p.hand,mode,G.taken);
-  if(!s.rest.length){
-    const opts=p.hand.filter(t=>t.id!==G.taken).map(d=>best(p.hand.filter(t=>t!==d),mode,G.taken));
-    s=opts.reduce((a,b)=>b.rest.length<a.rest.length||b.rest.length===a.rest.length&&b.pts>a.pts?b:a);
-  }
-  if(p.opened||s.pts>=45) s.melds.forEach(m=>lay(m.tiles.map(t=>t.id)));
-  if(!p.opened) return;
-  for(let again=true;again&&p.hand.length>1;){
-    again=false;
-    for(const t of [...p.hand].sort((a,b)=>(b.id===G.taken)-(a.id===G.taken))){
-      if(t.j&&p.hand.length>3&&t.id!==G.taken) continue;
-      const m=G.table.find(m=>tryAdd(m,t));
-      if(m&&!addTo(m.id,t.id)){again=true;break}
-    }
-  }
-}
-function botTurn(){
-  const i=G.turn; let how='';
-  if(G.phase==='draw'){
-    const d=G.disc[G.disc.length-1];
-    if(d&&G.mode==='tabla'&&best([...me().hand,d]).rest.length<=best(me().hand).rest.length-(d.j?0:1)){draw('disc');how=`Coge el ${label(d)}. `}
-    else if(d&&G.mode==='etalat'){
-      const s=snap(); draw('disc'); botPlay();
-      if(!me().opened||me().hand.some(t=>t.id===G.taken)) restore(s); else how=`Coge el ${label(d)}. `;
-    }
-    if(!how){draw('pile');how='Roba. '}
-  }
-  const p=G.P[i];
-  if(G.mode==='tabla'){
-    const c=closing(p.hand);
-    if(c){p.hand=p.hand.filter(t=>t!==c.d);G.disc.push(c.d);p.said='¡Cierra!';return finish(i,c.melds)}
-  }else botPlay();
-  let r=best(p.hand).rest.filter(t=>t.id!==G.taken); if(!r.length) r=p.hand.filter(t=>t.id!==G.taken);
-  const out=r.reduce((a,b)=>keepValue(b,p.hand)<keepValue(a,p.hand)?b:a), n=G.recent.length, rec=G.recent;
-  p.said=how+(n?'Juega en la mesa. ':'')+`Deja el ${label(out)}.`;
-  discard(out.id); if(!G.over) G.recent=rec;
-}
-//</LOGIC>
-
-const $=i=>document.getElementById(i), PIP='●◆▲■', KEY='remi-v1';
-let sel=new Set(), note='', timer, drag=null, justDragged=false;
+const $=i=>document.getElementById(i), PIP='●◆▲■', KEY='remi-v1', SITE='https://remi.recambioscostarica.workers.dev/';
+const ONLINE=/\.workers\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const BOTS=[1,2,3].map(bot=>({name:['','Bunica','Nea Ion','Tanti Mia'][bot],bot}));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mem={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let G, slots=[], net=null, shown='', sel=new Set(), note='', timer, drag=null, justDragged=false;
+const avatar=p=>`<svg viewBox="0 0 64 64" aria-hidden="true">${FACES[p.bot]||`<circle cx="32" cy="32" r="32" fill="#ffd36b"/><text x="32" y="43" text-anchor="middle" font-size="32" font-weight="700" fill="#6b121b">${esc([...p.name][0]||'?').toUpperCase()}</text>`}</svg>`;
 const FACES=[null,
  '<circle cx="32" cy="32" r="32" fill="#e8b04a"/><path d="M8 64c2-14 12-18 24-18s22 4 24 18z" fill="#2b4d8c"/><path d="M12 36C10 16 20 7 32 7s22 9 20 29c-1 10-10 18-20 18S13 46 12 36z" fill="#d0142c"/><path d="M41 9c8 4 12 13 11 27-1 10-10 18-20 18 12-8 15-28 9-45z" fill="#a50e22"/><ellipse cx="32" cy="33" rx="13" ry="15" fill="#f3c9a2"/><path d="M19 29c2-10 24-10 26 0-7-5-19-5-26 0z" fill="#eee"/><g fill="none" stroke="#2a0d0c" stroke-width="1.700"><circle cx="26.500" cy="33" r="4.500"/><circle cx="37.500" cy="33" r="4.500"/><path d="M31 33h2M27 42c3 3 7 3 10 0"/></g><g fill="#ffd36b"><circle cx="17" cy="22" r="2"/><circle cx="24" cy="14" r="2"/><circle cx="40" cy="14" r="2"/><circle cx="47" cy="22" r="2"/></g>',
  '<circle cx="32" cy="32" r="32" fill="#7fb4c9"/><path d="M6 64c2-14 13-17 26-17s24 3 26 17z" fill="#fff6e2"/><path d="M29 48h6v16h-6z" fill="#d0142c"/><ellipse cx="32" cy="34" rx="14" ry="17" fill="#e9b78c"/><path d="M15 26C14 8 24 3 35 4c12 1 16 10 14 22-10-4-24-4-34 0z" fill="#2b2220"/><path d="M40 5c8 3 10 11 9 21l-6-1.500C45 16 44 10 40 5z" fill="#120d0c"/><path d="M19 41c4-4 9-3 13-1 4-2 9-3 13 1-4 4-10 4-13 1-3 3-9 3-13-1z" fill="#d9d4cc"/><g fill="#2a0d0c"><circle cx="26.500" cy="32" r="2"/><circle cx="37.500" cy="32" r="2"/></g>',
@@ -312,64 +135,56 @@ const FACES=[null,
 const tileIn=t=>t.j?`<b>J</b><i>${t.as?(t.as.n===14?1:t.as.n)+PIP[t.as.c]:'★'}</i>`:`<b>${t.n}</b><i>${PIP[t.c]}</i>`;
 const cls=t=>'t '+(t.j?'j':'c'+t.c);
 const tile=t=>`<div class="${cls(t)}" role="img" aria-label="${label(t)}">${tileIn(t)}</div>`;
+const local=(mode,n)=>{R.newMatch(mode,[{name:'Tú'},...BOTS.slice(0,n)]);slots=[]};
 const mine=()=>G.turn===0&&!G.over;
 function sync(){
-  const ids=G.P[0].hand.map(t=>t.id), s=G.slots; while(s.length<20) s.push(null);
+  G=R.G;
+  const ids=G.P[0].hand.map(t=>t.id), s=slots; while(s.length<20) s.push(null);
   s.forEach((x,i)=>{if(x!=null&&!ids.includes(x)) s[i]=null});
   ids.forEach(x=>{if(!s.includes(x)) s[s.indexOf(null)]=x});
   sel=new Set([...sel].filter(x=>ids.includes(x)));
 }
 function status(){
   if(G.over) return 'Ronda terminada.';
-  if(G.turn) return `Juega ${me().name}…`;
+  if(G.turn) return `Juega ${G.P[G.turn].name}…`+(G.P[G.turn].off?' (sin conexión)':'');
   if(G.phase==='draw') return 'Tu turno: roba del mazo o coge el descarte.';
   if(G.mode==='tabla') return closing(G.P[0].hand)?'¡Puedes cerrar!':'Descarta la ficha que menos te sirva.';
-  if(G.staged&&!me().opened) return `Llevas ${G.staged} de 45 puntos para tu primera bajada.`;
-  return me().opened?'Baja o añade fichas si puedes, y descarta una.':'Baja 45 puntos si los tienes, o descarta una ficha.';
+  if(G.staged&&!G.P[0].opened) return `Llevas ${G.staged} de 45 puntos para tu primera bajada.`;
+  return G.P[0].opened?'Baja o añade fichas si puedes, y descarta una.':'Baja 45 puntos si los tienes, o descarta una ficha.';
 }
 function render(){
   sync(); const f=document.activeElement?.id, my=mine(), dr=my&&G.phase==='draw', pl=my&&G.phase==='play', E=G.mode==='etalat';
-  $('foes').innerHTML=G.P.map((p,i)=>i?`<div class="foe ${G.turn===i&&!G.over?'on':''}"><svg viewBox="0 0 64 64" aria-hidden="true">${FACES[i]}</svg><div><b>${p.name}</b><small class="n">${p.hand.length} fichas${E&&p.opened?', '+p.pts+' pts':''}</small><small>${p.said||'Mira sus fichas.'}</small></div></div>`:'').join('');
+  $('foes').innerHTML=G.P.map((p,i)=>i?`<div class="foe ${G.turn===i&&!G.over?'on':''}">${avatar(p)}<div><b>${esc(p.name)}</b><small class="n">${p.hand.length} fichas${E&&p.opened?', '+p.pts+' pts':''}</small><small>${p.off?'Sin conexión. ':''}${esc(p.said||'Mira sus fichas.')}</small></div></div>`:'').join('');
   const top=G.disc[G.disc.length-1];
   $('piles').innerHTML=`<button id="pile" class="${dr?'go':''}" aria-label="Robar del mazo, quedan ${G.pile.length}"><div class="t back"></div><span>Mazo: ${G.pile.length}</span></button><button id="disc" class="${dr&&top?'go':''}" aria-label="Descarte: ${top?label(top):'vacío'}">${top?tile(top):'<div class="t none"></div>'}<span>Descarte</span></button>`;
-  const one=sel.size===1&&pl&&me().opened?G.P[0].hand.find(t=>sel.has(t.id)):null, st=$('felt').scrollTop;
+  const one=sel.size===1&&pl&&G.P[0].opened?G.P[0].hand.find(t=>sel.has(t.id)):null, st=$('felt').scrollTop;
   $('felt').innerHTML=E?(G.table.map(m=>`<button class="meld ${G.recent.includes(m.id)?'new':''} ${one&&tryAdd(m,one)?'can':''}" id="m${m.id}" data-meld="${m.id}" aria-label="Combinación: ${m.tiles.map(label).join(', ')}">${m.tiles.map(tile).join('')}</button>`).join('')||'<p>Aún no hay combinaciones en la mesa. La primera bajada de cada jugador debe sumar 45 puntos.</p>')
     :G.disc.length?`<h2>Fichas descartadas, de la última a la primera</h2><div class="meld" style="flex-wrap:wrap;background:none;gap:7px 5px;padding:0">${[...G.disc].reverse().map(tile).join('')}</div>`:'<p>Aquí verás las fichas descartadas. Forma combinaciones con 14 fichas y cierra con la que sobra.</p>';
   $('felt').scrollTop=st;
-  $('rack').innerHTML=G.slots.map((id,i)=>{
+  $('rack').innerHTML=slots.map((id,i)=>{
     const t=G.P[0].hand.find(t=>t.id===id);
     return t?`<div class="slot" data-slot="${i}"><button id="t${t.id}" data-id="${t.id}" class="${cls(t)}${sel.has(t.id)?' sel':''}${G.fresh===t.id&&my?' fresh':''}" aria-pressed="${sel.has(t.id)}" aria-label="${label(t)}">${tileIn(t)}</button></div>`:`<button class="slot" id="s${i}" data-slot="${i}" tabindex="${sel.size?0:-1}" aria-label="Hueco ${i+1}"></button>`}).join('');
   $('msg').textContent=note||status(); $('msg').className=note?'bad':'';
   $('aUndo').hidden=!E; $('aUndo').disabled=!my||!G.undo.length;
   $('aLay').textContent=E?'Bajar':'Cerrar'; $('aLay').disabled=!pl||E&&sel.size<3; $('aDisc').disabled=!pl||sel.size!==1;
   if(f) $(f)?.focus({preventScroll:true});
-  try{localStorage.setItem(KEY,JSON.stringify(G))}catch{}
+  $('bNew').hidden=!!net; $('bRoom').textContent=net?'Mesa':'Amigos';
+  if(!net) mem.set(KEY,{...G,slots});
 }
 function step(){
   clearTimeout(timer); render();
-  if(G.over) return showEnd();
-  if(G.turn) timer=setTimeout(()=>{botTurn();step()},1100);
+  const k=G.over?(net?.code||'')+G.round:'';
+  if(k!==shown){shown=k;k?showEnd():$('dEnd').close()}
+  if(!net&&G.turn&&!G.over) timer=setTimeout(()=>{R.botTurn();step()},1100);
 }
 const say=m=>{note=m;render()};
-// Ejecuta una jugada humana que se puede deshacer; si falla, muestra el motivo.
-function act(fn){const s=snap(), e=fn();if(e) return say(e);G.undo.push(s);note='';sel.clear();render()}
-function take(from){
-  if(!mine()) return; if(G.phase!=='draw') return say('Ya tienes ficha: ahora descarta una.');
-  if(from==='disc'){if(!G.disc.length) return say('No hay ningún descarte.');return act(()=>{draw('disc');return ''})}
-  draw('pile'); G.undo=[]; note=''; render();
-}
-function drop(id){
-  if(!mine()) return say('Espera a tu turno.'); if(G.phase==='draw') return say('Primero roba una ficha.');
-  const w=whyNot(id); if(w) return say(w); note=''; sel.clear(); discard(id); step();
-}
-function toMeld(mid,ids){
-  if(!mine()) return say('Espera a tu turno.'); if(G.phase==='draw') return say('Primero roba una ficha.');
-  if(!ids.length) return say('Elige antes la ficha que quieres añadir.');
-  act(()=>{const s=snap();let left=[...ids],e='';                 // probar en cualquier orden
-    while(left.length){const k=left.find(x=>!(e=addTo(mid,x)));if(k===undefined){restore(s);return e}left=left.filter(x=>x!==k)}return ''});
+// Todas las jugadas pasan por aquí: a la mesa en línea o a la partida local.
+function send(a){
+  if(net){if(!net.ws||net.ws.readyState!==1) return say('Reconectando con la mesa…');return net.ws.send(JSON.stringify(a))}
+  const e=R.play(0,a); if(e) return say(e); note=''; sel.clear(); step();
 }
 function toSlot(i,ids){
-  const s=G.slots; note='';
+  const s=slots; note='';
   if(ids.length===1){const a=s.indexOf(ids[0]);[s[a],s[i]]=[s[i],s[a]]}
   else{ids=s.filter(x=>ids.includes(x));ids.forEach(x=>s[s.indexOf(x)]=null);for(let k=i;ids.length;k=(k+1)%20) if(s[k]==null) s[k]=ids.shift()}
   sel.clear(); render();
@@ -377,28 +192,22 @@ function toSlot(i,ids){
 function arrange(groups){                                 // cada combinación seguida, con hueco si cabe
   const s=Array(20).fill(null); let ok=true, r=0, c=0;
   for(const g of groups){if(!g.length) continue;if(c&&c+g.length>10){r++;c=0}if(r>1||g.length>10){ok=false;break}g.forEach(t=>s[r*10+c++]=t.id);c++}
-  G.slots=ok?s:groups.flat().map(t=>t.id); note=''; render();
+  slots=ok?s:groups.flat().map(t=>t.id); note=''; render();
 }
 const byC=(a,b)=>(a.j?9:a.c)-(b.j?9:b.c)||a.n-b.n, byN=(a,b)=>(a.j?99:a.n)-(b.j?99:b.n)||a.c-b.c;
 const hand=()=>[...G.P[0].hand];
 $('aSort').onclick=()=>{const b=best(hand());arrange([...b.melds.map(m=>m.tiles),b.rest.sort(byC)])};
 $('aColor').onclick=()=>arrange([hand().sort(byC)]);
 $('aNum').onclick=()=>arrange([hand().sort(byN)]);
-$('aUndo').onclick=()=>{if(!mine()||!G.undo.length) return;const s=G.undo.pop();restore(s);sel.clear();note='';render()};
-$('aDisc').onclick=()=>drop([...sel][0]);
-$('aLay').onclick=()=>{
-  if(!mine()) return;
-  if(G.mode==='etalat') return act(()=>lay([...sel]));
-  const h=G.P[0].hand, c=closing(h);
-  if(!c){const n=best(h).rest.length-1;return say(n<0?'Todas combinan, pero al descartar una se rompe una combinación.':n===0?'Solo sobra la ficha que acabas de coger, y esa no se puede descartar.':`Todavía no: además del descarte, te ${n===1?'queda 1 ficha':`quedan ${n} fichas`} sin combinar.`)}
-  G.P[0].hand=h.filter(t=>t!==c.d); G.disc.push(c.d); finish(0,c.melds); note=''; sel.clear(); step();
-};
+$('aUndo').onclick=()=>send({a:'undo'});
+$('aDisc').onclick=()=>send({a:'drop',id:[...sel][0]});
+$('aLay').onclick=()=>send(G.mode==='etalat'?{a:'lay',ids:[...sel]}:{a:'close'});
 $('piles').onclick=e=>{
   if(justDragged) return; const b=e.target.closest('button'); if(!b) return;
-  if(b.id==='disc'&&mine()&&G.phase==='play'&&sel.size===1) return drop([...sel][0]);
-  take(b.id);
+  if(b.id==='disc'&&mine()&&G.phase==='play'&&sel.size===1) return send({a:'drop',id:[...sel][0]});
+  send({a:'take',from:b.id});
 };
-$('felt').onclick=e=>{const m=e.target.closest('[data-meld]');if(m&&!justDragged) toMeld(+m.dataset.meld,[...sel])};
+$('felt').onclick=e=>{const m=e.target.closest('[data-meld]');if(m&&!justDragged) send({a:'add',mid:+m.dataset.meld,ids:[...sel]})};
 $('rack').onclick=e=>{
   if(justDragged) return; const t=e.target.closest('[data-id]'), s=e.target.closest('[data-slot]');
   if(t){const id=+t.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);note='';render()}
@@ -422,13 +231,13 @@ addEventListener('pointerup',e=>{
   d.g.remove(); justDragged=true; setTimeout(()=>justDragged=false,60);
   const q=document.elementFromPoint(e.clientX,e.clientY), m=q?.closest('[data-meld]'), s=q?.closest('[data-slot]');
   if(!G.P[0].hand.some(t=>t.id===d.id)) return render();
-  if(m) toMeld(+m.dataset.meld,[d.id]); else if(q?.closest('#disc')) drop(d.id); else if(s) toSlot(+s.dataset.slot,[d.id]); else render();
+  if(m) send({a:'add',mid:+m.dataset.meld,ids:[d.id]}); else if(q?.closest('#disc')) send({a:'drop',id:d.id}); else if(s) toSlot(+s.dataset.slot,[d.id]); else render();
 });
 addEventListener('pointercancel',()=>{if(drag){drag.g?.remove();drag=null;render()}});
 
 function scores(){
   const o=G.over;
-  return `<tr><th>Jugador</th>${o?'<th>Ronda</th>':''}<th>Total</th></tr>`+G.P.map((p,i)=>`<tr class="${o&&o.w===i?'w':''}"><td>${p.name}</td>${o?`<td>${o.rows[i]>0?'+':''}${o.rows[i]}</td>`:''}<td>${p.total}</td></tr>`).join('');
+  return `<tr><th>Jugador</th>${o?'<th>Ronda</th>':''}<th>Total</th></tr>`+G.P.map((p,i)=>`<tr class="${o&&o.w===i?'w':''}"><td>${esc(p.name)}</td>${o?`<td>${o.rows[i]>0?'+':''}${o.rows[i]}</td>`:''}<td>${p.total}</td></tr>`).join('');
 }
 function showEnd(){
   const o=G.over; if($('dEnd').open) $('dEnd').close();
@@ -436,18 +245,88 @@ function showEnd(){
   $('eS').innerHTML=scores(); $('won').innerHTML=o?o.melds.map(m=>`<div class="meld">${m.tiles.map(tile).join('')}</div>`).join(''):'';
   $('eGo').textContent=o?'Siguiente ronda':'Volver al juego'; $('dEnd').showModal();
 }
-$('eGo').onclick=()=>{$('dEnd').close();if(G.over){deal();note='';sel.clear();step()}};
+$('eGo').onclick=()=>{$('dEnd').close();if(G.over) send({a:'next'})};
 $('bScore').onclick=showEnd;
 $('bRules').onclick=()=>$('dRules').showModal();
 $('bNew').onclick=()=>{$(G.mode==='tabla'?'mT':'mE').checked=true;$('n'+(G.P.length-1)).checked=true;$('dNew').showModal()};
-$('goNew').onclick=()=>{newMatch(document.querySelector('[name=mode]:checked').value,+document.querySelector('[name=n]:checked').value);sel.clear();note='';step()};
+$('goNew').onclick=()=>{local(document.querySelector('[name=mode]:checked').value,+document.querySelector('[name=n]:checked').value);sel.clear();note='';step()};
 
-function start(d){
-  if(d?.P) G=d; else{try{G=JSON.parse(localStorage.getItem(KEY))}catch{}}
-  if(!G?.P?.[0]?.hand){newMatch('etalat',2);const b=best(hand());G.slots=[...b.melds.flatMap(m=>m.tiles),...b.rest.sort(byC)].map(t=>t.id)}
+// Mesas con amigos
+const roomErr=m=>$('rErr').textContent=m||'';
+function room(){
+  const L=net?.room; $('rOff').hidden=ONLINE; $('rJoin').hidden=!ONLINE||!!net; $('rIns').hidden=!L;
+  if(L){
+    const url=location.origin+location.pathname+'#mesa-'+L.code; $('rCode').textContent=L.code; $('rCopy').dataset.u=url; $('rShare').hidden=!navigator.share;
+    $('rList').innerHTML=L.players.map(p=>`<li><b>${esc(p.name)}${p.me?' (tú)':''}</b><span>${p.off?'sin conexión':p.wait?'espera a la próxima partida':p.host?'dirige la mesa':'dentro'}</span></li>`).join('');
+    const free=4-L.players.length, was=+(document.querySelector('[name=rb]:checked')?.value??0), min=L.players.length<2?1:0, v=Math.min(free,Math.max(min,was));
+    if($('rBots').dataset.k!==free+'/'+min){$('rBots').dataset.k=free+'/'+min;$('rBots').innerHTML=[0,1,2,3].filter(n=>n<=free&&n>=min).map(n=>`<label><input type="radio" name="rb" id="rb${n}" value="${n}" ${n===v?'checked':''}>${n}</label>`).join('')}
+    $('rHost').hidden=$('rGo').hidden=!L.host; $('rBack').hidden=!L.seated; $('rGo').textContent=L.started?'Repartir partida nueva':'Empezar';
+    const h=L.players.find(p=>p.host)?.name;
+    $('rWait').textContent=L.host?(L.started?'Repartir de nuevo pone los puntos a cero.':L.players.length<2?'Espera a que entren, o empieza contra el ordenador.':''):L.started?(L.seated?'':`Hay una partida en marcha. Entrarás cuando ${h} reparta de nuevo.`):`Esperando a que ${h} empiece.`;
+  }
+  if(!$('dRoom').open) $('dRoom').showModal();
+}
+function join(code,name){
+  code=code.toUpperCase(); clearTimeout(timer); mem.set('remi-name',name);
+  const key='remi-mesa-'+code; let token=mem.get(key);
+  if(!token){token=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');mem.set(key,token)}
+  net={code,name,token,tries:0}; slots=[]; sel.clear(); note=''; history.replaceState(null,'','#mesa-'+code); connect();
+}
+function connect(){
+  const n=net; if(!n) return; clearTimeout(n.t); n.ws?.close();
+  const ws=n.ws=new WebSocket(location.origin.replace('http','ws')+'/ws/'+n.code), live=()=>net===n&&n.ws===ws; let pong=Date.now();
+  ws.onopen=()=>{pong=Date.now();ws.send(JSON.stringify({a:'hello',token:n.token,name:n.name}))};
+  const beat=setInterval(()=>{if(!live()||Date.now()-pong>50000) return ws.close();if(ws.readyState===1) ws.send('ping')},20000);
+  ws.onmessage=e=>{
+    if(!live()) return; pong=Date.now(); if(e.data==='pong') return; n.tries=0; const m=JSON.parse(e.data);
+    if(m.fatal){leave();roomErr(m.fatal);return}
+    if(m.err) return $('dRoom').open?roomErr(m.err):say(m.err);
+    const had=n.room?.seated; n.room=m.room; roomErr('');
+    if(m.game){
+      if(m.ack||!n.game||n.game.turn!==m.game.turn){note=''} if(m.ack) sel.clear();
+      n.game=R.G=m.game; if(m.fresh||!had){slots=[];if($('dRoom').open) $('dRoom').close()}
+      step();
+    }
+    if(!m.game||$('dRoom').open) room();
+  };
+  ws.onclose=()=>{clearInterval(beat);if(!live()) return;say('Conexión perdida. Reconectando…');if($('dRoom').open) roomErr('Reconectando…');n.t=setTimeout(connect,Math.min(8000,600*2**n.tries++))};
+}
+function leave(){
+  const n=net; if(!n) return; net=null; clearTimeout(n.t); n.ws?.close(); history.replaceState(null,'',location.pathname);
+  $('dEnd').close(); shown=''; note=''; sel.clear(); load(); room();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&net&&net.ws?.readyState!==1) connect()});
+const myName=()=>{const v=$('rName').value.trim();if(!v){roomErr('Escribe tu nombre.');$('rName').focus()}return v};
+$('rLink').href=SITE;
+$('bRoom').onclick=()=>{roomErr('');$('rName').value||=mem.get('remi-name')||'';room()};
+$('dRoom').onclick=e=>{if(e.target.closest('[data-x]')) $('dRoom').close()};
+$('rNew').onclick=async()=>{
+  const n=myName(); if(!n) return; $('rNew').disabled=true; roomErr('');
+  try{const r=await fetch('/new',{method:'POST'});if(!r.ok) throw 0;join((await r.json()).code,n)}catch{roomErr('No se ha podido crear la mesa. Inténtalo otra vez.')}
+  $('rNew').disabled=false;
+};
+$('rJoin').onsubmit=e=>{e.preventDefault();const n=myName(), c=$('rIn').value.trim();if(!n) return;if(!/^[a-z0-9]{5}$/i.test(c)) return roomErr('El código tiene 5 letras o números.');roomErr('');join(c,n)};
+$('rHost').onsubmit=e=>e.preventDefault();
+$('rGo').onclick=()=>send({a:'start',mode:document.querySelector('[name=rm]:checked').value,bots:+(document.querySelector('[name=rb]:checked')?.value||0)});
+$('rLeave').onclick=()=>{if(net?.ws?.readyState===1) net.ws.send('{"a":"leave"}');try{localStorage.removeItem('remi-mesa-'+net.code)}catch{}leave()};
+$('rCopy').onclick=async()=>{const b=$('rCopy');try{await navigator.clipboard.writeText(b.dataset.u);b.textContent='Copiado'}catch{roomErr(b.dataset.u)}setTimeout(()=>b.textContent='Copiar enlace',2000)};
+$('rShare').onclick=()=>navigator.share({title:'Remi',text:'Juega conmigo al remi',url:$('rCopy').dataset.u}).catch(()=>{});
+function fromHash(){
+  const c=location.hash.match(/^#mesa-([a-z0-9]{5})$/i)?.[1].toUpperCase(); if(!c||net?.code===c) return;
+  const n=mem.get('remi-name'); if(!ONLINE) return; $('rIn').value=c; $('rName').value=n||'';
+  if(n&&mem.get('remi-mesa-'+c)) return join(c,n);
+  room(); $('rName').focus();
+}
+addEventListener('hashchange',fromHash);
+
+function load(d){
+  R.G=d?.P?d:mem.get(KEY); slots=R.G?.slots||[];
+  if(!R.G?.P?.[0]?.hand){local('etalat',2);G=R.G;const b=best(hand());slots=[...b.melds.flatMap(m=>m.tiles),...b.rest.sort(byC)].map(t=>t.id)}
+  R.G.P.forEach((p,i)=>p.bot??=i);
   step();
 }
-const hot=window.claude?.hot; hot?.snapshot?.(()=>G);
+function start(d){load(d);fromHash()}
+const hot=window.claude?.hot; hot?.snapshot?.(()=>net?{}:{...G,slots});
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script></body></html>

@@ -1,8 +1,7 @@
 // node test/logic.test.mjs
-import fs from 'node:fs';
 import assert from 'node:assert/strict';
-const src=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8').split('//<LOGIC>')[1].split('//</LOGIC>')[0];
-const L=new Function(src+';return {classify,meldPts,tryAdd,best,newMatch,deal,botTurn,closing,g:()=>G}')();
+import '../logic.js';
+const L=createRemi(); L.g=()=>L.G;
 let id=0; const h=s=>s.split(' ').map(x=>x==='J'?{id:id++,j:1}:{id:id++,c:'rgbk'.indexOf(x[0]),n:+x.slice(1)});
 const pts=s=>{const m=L.classify(h(s));return m&&L.meldPts(m)};
 for(const [s,v] of [['r7 b7 k7',15],['r7 r7 b7',null],['r4 r5 r6',15],['r12 r13 r1',30],['r1 r2 r3',15],['r13 r1 r2',null],['r1 g1 b1',75],
@@ -13,12 +12,16 @@ assert.equal(add('r4 r5 r6','r8'),null); assert.ok(add('r11 r12 r13','r1')); ass
 assert.equal(L.best(h('r1 r2 r3 r3 r4 r5 b3 k3 J g9')).rest.length,1);
 let slow=0,stats={};
 for(const mode of ['etalat','tabla'])for(let k=0;k<150;k++){
-  L.newMatch(mode,1+k%3); let n=0;
+  L.newMatch(mode,Array.from({length:2+k%3},(_,i)=>({name:'J'+i,bot:i}))); let n=0;
   while(!L.g().over){
     const t=performance.now(); L.botTurn(); slow=Math.max(slow,performance.now()-t);
     const G=L.g(), all=[...G.pile,...G.disc,...G.P.flatMap(p=>p.hand),...G.table.flatMap(m=>m.tiles)];
     assert.equal(all.length,106); assert.equal(new Set(all.map(t=>t.id)).size,106);
     G.table.forEach(m=>assert.ok(L.classify(m.tiles)));
+    G.P.forEach((p,i)=>{                                  // la vista no revela fichas ajenas
+      const v=JSON.stringify(L.view(i).P.slice(1).map(p=>p.hand)); assert.ok(!/id/.test(v)); assert.deepEqual(L.view(i).P[0].hand,p.hand);
+      if(i!==G.turn) assert.equal(L.view(i).fresh,null);
+    });
     if(!G.over) G.P.forEach(p=>assert.equal(mode==='tabla'?p.hand.length:p.opened||p.hand.length,mode==='tabla'?14:p.opened||14));
     assert.ok(++n<200);
   }

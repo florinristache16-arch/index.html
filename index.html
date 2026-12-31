@@ -157,9 +157,9 @@ footer{border-top:4px solid var(--verde);padding-block:30px 26px}
 <section class="sec" id="ayuda"><div class="w inf">
   <div><h2>Qué datos necesitamos</h2>
     <ul><li><b>Bastidor:</b> casilla E del permiso de circulación, 17 letras y cifras.</li><li><b>Código de motor:</b> casilla P.5. Hace falta para motores, turbos e inyectores.</li><li><b>Referencia:</b> en la pegatina o grabada en la pieza vieja.</li><li><b>Una foto</b> de la pieza y de su conector.</li></ul></div>
-  <div id="garantia"><h2>Garantía</h2><p>Los motores llevan un certificado de garantía comercial de 1 año. Léelo antes de montar el motor: explica qué cubre, cómo hay que montarlo y cómo reclamar.</p><p><a href="garantia.html">Ver el certificado de garantía</a></p></div>
+  <div id="garantia"><h2>Garantía</h2><p>Los motores llevan un certificado de garantía comercial de 1 año. Léelo antes de montar el motor: explica qué cubre, cómo hay que montarlo y cómo reclamar.</p><p>Los recambios que no son motores ni cajas de cambios se venden sin garantía comercial.</p><p><a href="garantia.html">Ver el certificado de garantía</a></p></div>
   <div id="devoluciones"><h2>Transporte y devoluciones</h2>
-    <ul><li>El envío lo paga el cliente. Te decimos el precio antes de confirmar.</li><li>Si la pieza falla, nos la mandas y la revisamos. Si el fallo es de la pieza, te devolvemos lo que hayas pagado por el transporte.</li><li>Si se ha roto por el uso o el montaje, no entra en garantía y el transporte corre por tu cuenta.</li><li>Si eres particular y compras a distancia, tienes 14 días para cambiar de idea. <a href="legal.html#condiciones">Ver las condiciones</a></li></ul></div>
+    <ul><li>El envío lo paga el cliente. Te decimos el precio antes de confirmar.</li><li>Si la pieza falla, nos la mandas y la revisamos. Si el fallo es de la pieza, te devolvemos lo que hayas pagado por el transporte.</li><li>Si se ha roto por el uso o el montaje, el transporte corre por tu cuenta.</li><li>Si eres particular y compras a distancia, tienes 14 días para cambiar de idea. <a href="legal.html#condiciones">Ver las condiciones</a></li></ul></div>
 </div></section>
 </main>
 <dialog id="dlg" aria-labelledby="dT"><button class="cerrar" type="button" id="dX" aria-label="Cerrar">×</button><div class="ficha" id="dF"></div></dialog>
@@ -242,7 +242,7 @@ function ponerCambios(j){
   P = [...nuevos,...P].filter(p => p.e !== "oculto");
 }
 const eur = c => (c/100).toLocaleString("es-ES",{style:"currency",currency:"EUR",useGrouping:"always"});
-const foto = (p, ancho) => p.im ? el("img",{src:typeof p.im === "string" ? p.im : `fotos/${p.im}.webp`,width:720,height:540,loading:ancho?"eager":"lazy",decoding:"async",alt:p.n}) : el("div",{className:"sinf",textContent:"Pide la foto por WhatsApp"});
+const foto = (p, ancho) => p.im ? el("img",{src:typeof p.im === "string" ? p.im : `fotos/${p.im}.webp`,width:720,height:540,loading:ancho?"eager":"lazy",decoding:"async",alt:p.n}) : el("div",{className:"sinf",textContent:"Sin foto"});
 const cuantos = (arr, f) => arr.map((nombre,i) => [i,nombre,P.filter(p => f(p,i)).length]);
 const rellenar = () => { for (const i of ["fc","fm"]) { const v = $(i).value; $(i).replaceChildren(); i === "fc" ? ponTipos() : ponMarcas(); $(i).value = v; } };
 const ponTipos = () => $("fc").append(new Option("Todos",""), ...cuantos(cats,(p,i) => p.c===i).map(([i,n,k]) => new Option(`${n} (${k})`,i)));
@@ -272,9 +272,9 @@ function abrir(p){
   const msg = p.e ? `Hola, busco uno como este, que ya está vendido:\n${p.n}\nReferencia: ${p.ref}\n\n¿Tenéis otro? Mi coche es: ` : `Hola, me interesa este producto:\n${p.n}\nReferencia: ${p.ref}\nPrecio: ${eur(p.pre)}\n\n¿Está disponible? Mi coche es: `;
   const fila = (a,b) => b ? [el("div",{},el("dt",{textContent:a}),el("dd",{textContent:b}))] : [];
   $("dF").replaceChildren(foto(p,1), el("div",{}, el("h2",{id:"dT",textContent:p.n}), p.e ? el("p",{className:"pre",textContent:"Vendido"}) : el("p",{className:"pre"},eur(p.pre)+" ",el("small",{textContent:"IVA incluido"})),
-    el("dl",{},...fila("Referencia",p.ref),...fila("Tipo",cats[p.c]),...fila("Marca",p.m.map(i => marcas[i]).join(", ")),...fila("Combustible",fuel[p.f]),...fila("Año",p.y||""),...p.ft.flatMap(([a,b]) => fila(a,b)),...fila("Garantía","1 año, según condiciones")),
+    el("dl",{},...fila("Referencia",p.ref),...fila("Tipo",cats[p.c]),...fila("Marca",p.m.map(i => marcas[i]).join(", ")),...fila("Combustible",fuel[p.f]),...fila("Año",p.y||""),...p.ft.flatMap(([a,b]) => fila(a,b)),...fila("Garantía",/^(Motores|Cajas de cambios)$/.test(cats[p.c]) ? "1 año, según condiciones" : "Sin garantía comercial")),
     p.d ? el("p",{textContent:p.d}) : "",
-    el("p",{className:"nota",textContent:`${p.bp ? "Pieza bajo pedido. " : ""}Antes del pedido te enviamos fotos de la unidad y confirmamos su estado y la compatibilidad con tu bastidor.`}),
+    p.bp ? el("p",{textContent:"Bajo pedido"}) : "",
     el("a",{className:"btn",href:`${wa}?text=${encodeURIComponent(msg)}`,target:"_blank",rel:"noopener",textContent:p.e ? "Preguntar por otro igual" : "Pedir por WhatsApp"})));
   $("dlg").showModal(); $("dlg").scrollTop = 0; history.replaceState(null,"",`#ref=${encodeURIComponent(p.ref)}`);
 }
